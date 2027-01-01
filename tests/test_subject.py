@@ -53,7 +53,7 @@ def test_verifier_sees_only_the_sentence_with_the_value(
         requests.append(fields)
         if len(requests) == 1:
             return {"choice": "A", "quote": paragraph}, 50, 25
-        return {"supported": "NO"}, 27, 5
+        return {"asked": "premium seat", "measured": "economy seat", "supported": "NO"}, 27, 5
 
     monkeypatch.setattr(providers, "_generate", generate)
     selection = providers.select(
