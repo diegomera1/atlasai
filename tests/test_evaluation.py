@@ -111,3 +111,23 @@ def test_saved_reports_match_source_files_and_can_be_recounted() -> None:
         times = [row["elapsed_ms"] for row in rows]
         assert round(statistics.median(times), 2) == totals["elapsed_p50_ms"]
         assert percentile(times, 0.95) == totals["elapsed_p95_ms"]
+
+
+def test_measurement_runs_use_consistent_labels_and_report_every_trial() -> None:
+    evidence = ROOT / "eval"
+    history = json.loads((evidence / "verification-selection.json").read_text())
+    last = history["qualified"]["runs"]
+    assert set(last) == {"cases", "holdout", "paired", "studio", "cooperative", "observatory"}
+    for name, entry in last.items():
+        raw = json.loads((evidence / f"{name}-verified.json").read_text())
+        assert raw["summary"] == entry["summary"]
+        for variant in history.values():
+            other = variant["runs"].get(name)
+            if other:
+                for field in ("dataset_sha256", "corpus_sha256"):
+                    assert other[field] == entry[field] == raw[field]
+        for row in raw["cases"]:
+            if row.get("missing_measure"):
+                assert row["observed"] == "abstained" and not row["answer"]
+                assert row["cited_fragment"] is None
+    assert sum(r["summary"]["total"] for r in last.values()) == 146

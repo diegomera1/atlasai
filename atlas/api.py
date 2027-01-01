@@ -23,6 +23,19 @@ from .content import MAX_BYTES
 from .engine import Assistant
 
 REPORT_LABELS = {
+    "paired-verified": "Handbook · final review · 32",
+    "observatory-verified": "Observatory · final review · 24",
+    "cooperative-verified": "Cooperative · final review · 24",
+    "studio-verified": "Print studio · final review · 24",
+    "holdout-verified": "Earlier questions · final · 12",
+    "cases-verified": "Development · final · 30",
+    "observatory-first": "Observatory · first run · 24",
+    "cooperative-first": "Cooperative · first run · 24",
+    "paired-checked": "Handbook · units only · 32",
+    "cooperative-checked": "Cooperative · units only · 24",
+    "studio-checked": "Print studio · units only · 24",
+    "holdout-checked": "Earlier cases · units only · 12",
+    "cases-checked": "Development · units only · 30",
     "studio-results": "New print studio · 24",
     "paired-results": "Bilingual review · 32",
     "paired-original-hybrid": "Original model · 32",
