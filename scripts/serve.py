@@ -15,6 +15,7 @@ import time
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
+from types import FrameType
 
 import httpx
 
@@ -100,7 +101,14 @@ def model_command(folder: Path, port: int, model: str) -> list[str]:
     ]
 
 
+def stop(_number: int, _frame: FrameType | None) -> None:
+    # Uvicorn restores and re-raises SIGTERM on shutdown. Unwind ExitStack
+    # so the Worker and inference subprocesses cannot outlive the session.
+    raise SystemExit(0)
+
+
 def main() -> None:
+    signal.signal(signal.SIGTERM, stop)
     parser = argparse.ArgumentParser()
     parser.add_argument("--local-models", action="store_true")
     parser.add_argument("--model", choices=["large", "small"], default="large")
