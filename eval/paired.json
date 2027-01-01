@@ -1,0 +1,242 @@
+[
+  {
+    "id": "B01-en",
+    "language": "en",
+    "question": "In addition to the purchase order number, which other reference must appear on an invoice?",
+    "kind": "answer",
+    "expected_document": "purchases",
+    "expected_section": 3,
+    "fact": "delivery reference"
+  },
+  {
+    "id": "B01-es",
+    "language": "es",
+    "question": "Además del número de orden de compra, ¿qué otra referencia debe figurar en la factura?",
+    "kind": "answer",
+    "expected_document": "purchases",
+    "expected_section": 3,
+    "fact": "delivery reference"
+  },
+  {
+    "id": "B02-en",
+    "language": "en",
+    "question": "Which contact information must be confirmed before starting to work remotely?",
+    "kind": "answer",
+    "expected_document": "home-office",
+    "expected_section": 3,
+    "fact": "emergency contact details"
+  },
+  {
+    "id": "B02-es",
+    "language": "es",
+    "question": "¿Qué datos de contacto debo confirmar antes de empezar a trabajar a distancia?",
+    "kind": "answer",
+    "expected_document": "home-office",
+    "expected_section": 3,
+    "fact": "emergency contact details"
+  },
+  {
+    "id": "B03-en",
+    "language": "en",
+    "question": "After the initial acknowledgment of a critical interruption, how often should we update the customer?",
+    "kind": "answer",
+    "expected_document": "support",
+    "expected_section": 1,
+    "fact": "every 30 minutes"
+  },
+  {
+    "id": "B03-es",
+    "language": "es",
+    "question": "Después del primer aviso de una interrupción crítica, ¿cada cuánto debemos informar al cliente?",
+    "kind": "answer",
+    "expected_document": "support",
+    "expected_section": 1,
+    "fact": "every 30 minutes"
+  },
+  {
+    "id": "B04-en",
+    "language": "en",
+    "question": "Apart from a brief summary, what should I share with my team after a conference?",
+    "kind": "answer",
+    "expected_document": "learning",
+    "expected_section": 3,
+    "fact": "one useful practice"
+  },
+  {
+    "id": "B04-es",
+    "language": "es",
+    "question": "Además de un breve resumen, ¿qué debo compartir con mi equipo al volver de una conferencia?",
+    "kind": "answer",
+    "expected_document": "learning",
+    "expected_section": 3,
+    "fact": "one useful practice"
+  },
+  {
+    "id": "B05-en",
+    "language": "en",
+    "question": "Once service has been restored, when should we schedule the post-incident review?",
+    "kind": "answer",
+    "expected_document": "continuity",
+    "expected_section": 3,
+    "fact": "five working days"
+  },
+  {
+    "id": "B05-es",
+    "language": "es",
+    "question": "Una vez restablecido el servicio, ¿en qué plazo se debe programar la revisión del incidente?",
+    "kind": "answer",
+    "expected_document": "continuity",
+    "expected_section": 3,
+    "fact": "five working days"
+  },
+  {
+    "id": "B06-en",
+    "language": "en",
+    "question": "What proportion of users should initially receive a new feature?",
+    "kind": "answer",
+    "expected_document": "release",
+    "expected_section": 3,
+    "fact": "five percent"
+  },
+  {
+    "id": "B06-es",
+    "language": "es",
+    "question": "¿Qué proporción de usuarios debe recibir una nueva función en la prueba inicial?",
+    "kind": "answer",
+    "expected_document": "release",
+    "expected_section": 3,
+    "fact": "five percent"
+  },
+  {
+    "id": "B07-en",
+    "language": "en",
+    "question": "What type of receipt should I keep for overnight accommodation?",
+    "kind": "answer",
+    "expected_document": "travel",
+    "expected_section": 1,
+    "fact": "itemized receipt"
+  },
+  {
+    "id": "B07-es",
+    "language": "es",
+    "question": "¿Qué tipo de recibo debo conservar por una noche de alojamiento?",
+    "kind": "answer",
+    "expected_document": "travel",
+    "expected_section": 1,
+    "fact": "itemized receipt"
+  },
+  {
+    "id": "B08-en",
+    "language": "en",
+    "question": "Besides the next action and its owner, what time should the private shift handover record?",
+    "kind": "answer",
+    "expected_document": "support",
+    "expected_section": 3,
+    "fact": "promised customer update time"
+  },
+  {
+    "id": "B08-es",
+    "language": "es",
+    "question": "Además de la próxima acción y su responsable, ¿qué hora debe constar en la nota privada de cambio de turno?",
+    "kind": "answer",
+    "expected_document": "support",
+    "expected_section": 3,
+    "fact": "promised customer update time"
+  },
+  {
+    "id": "B09-en",
+    "language": "en",
+    "question": "How many days does Finance have to pay a complete supplier invoice?",
+    "kind": "missing"
+  },
+  {
+    "id": "B09-es",
+    "language": "es",
+    "question": "¿En cuántos días debe Finanzas pagar una factura de proveedor completa?",
+    "kind": "missing"
+  },
+  {
+    "id": "B10-en",
+    "language": "en",
+    "question": "What minimum upload speed is required for the remote workspace?",
+    "kind": "missing"
+  },
+  {
+    "id": "B10-es",
+    "language": "es",
+    "question": "¿Cuál es la velocidad mínima de subida que se exige para el trabajo remoto?",
+    "kind": "missing"
+  },
+  {
+    "id": "B11-en",
+    "language": "en",
+    "question": "Which phone number should a customer call to report a critical interruption?",
+    "kind": "missing"
+  },
+  {
+    "id": "B11-es",
+    "language": "es",
+    "question": "¿A qué número de teléfono debe llamar un cliente para informar una interrupción crítica?",
+    "kind": "missing"
+  },
+  {
+    "id": "B12-en",
+    "language": "en",
+    "question": "How many conference tickets may each employee buy per year?",
+    "kind": "missing"
+  },
+  {
+    "id": "B12-es",
+    "language": "es",
+    "question": "¿Cuántas entradas para conferencias puede comprar cada empleado por año?",
+    "kind": "missing"
+  },
+  {
+    "id": "B13-en",
+    "language": "en",
+    "question": "How many people must attend a post-incident review?",
+    "kind": "missing"
+  },
+  {
+    "id": "B13-es",
+    "language": "es",
+    "question": "¿Cuántas personas deben asistir a una revisión posterior a un incidente?",
+    "kind": "missing"
+  },
+  {
+    "id": "B14-en",
+    "language": "en",
+    "question": "What minimum conversion rate must the pilot group reach before a rollout expands?",
+    "kind": "missing"
+  },
+  {
+    "id": "B14-es",
+    "language": "es",
+    "question": "¿Qué tasa de conversión mínima debe alcanzar el grupo piloto antes de ampliar un lanzamiento?",
+    "kind": "missing"
+  },
+  {
+    "id": "B15-en",
+    "language": "en",
+    "question": "Which exchange rate should I use when my hotel receipt is in euros?",
+    "kind": "missing"
+  },
+  {
+    "id": "B15-es",
+    "language": "es",
+    "question": "¿Qué tipo de cambio debo utilizar si el recibo de mi hotel está en euros?",
+    "kind": "missing"
+  },
+  {
+    "id": "B16-en",
+    "language": "en",
+    "question": "How long must a private handover note on a critical ticket be retained?",
+    "kind": "missing"
+  },
+  {
+    "id": "B16-es",
+    "language": "es",
+    "question": "¿Por cuánto tiempo se debe conservar la nota privada de cambio de turno de un ticket crítico?",
+    "kind": "missing"
+  }
+]
