@@ -22,12 +22,18 @@ def percentile(values: list[float], fraction: float) -> float:
     return round(sorted(values)[max(0, math.ceil(len(values) * fraction) - 1)], 2)
 
 
+def corpus_path(name: str) -> Path:
+    if name in {"cases", "holdout", "paired"}:
+        return ROOT / "corpus"
+    if name in {"studio-cases", "cooperative-cases"}:
+        return ROOT / "eval" / name.removesuffix("-cases")
+    raise ValueError("Unknown evaluation dataset")
+
+
 def prepare_cases(catalog: Catalog, name: str) -> list[dict[str, Any]]:
     """Seed a disposable, single-corpus evaluation catalog."""
-    if name not in {"cases", "holdout", "paired", "studio-cases"}:
-        raise ValueError("Unknown evaluation dataset")
-    if name == "studio-cases":
-        directory = ROOT / "eval" / "studio"
+    directory = corpus_path(name)
+    if name in {"studio-cases", "cooperative-cases"}:
         for item in json.loads((directory / "manifest.json").read_text()):
             catalog.ingest(
                 slug=item["key"],
@@ -45,7 +51,7 @@ def prepare_cases(catalog: Catalog, name: str) -> list[dict[str, Any]]:
 
 def evaluate(assistant: Assistant, cases: list[dict[str, Any]], dataset: str = "cases") -> dict[str, Any]:
     cat = assistant.catalog
-    corpus = ROOT / "eval" / "studio" if dataset == "studio-cases" else ROOT / "corpus"
+    corpus = corpus_path(dataset)
     report = []
     for case in cases:
         question = case["question"]
@@ -169,6 +175,7 @@ def main() -> None:
     split.add_argument("--holdout", dest="dataset", action="store_const", const="holdout")
     split.add_argument("--paired", dest="dataset", action="store_const", const="paired")
     split.add_argument("--studio", dest="dataset", action="store_const", const="studio-cases")
+    split.add_argument("--cooperative", dest="dataset", action="store_const", const="cooperative-cases")
     command.set_defaults(dataset="cases")
     command.add_argument("--output", type=Path, default=ROOT / ".local" / "results.json")
     args = command.parse_args()

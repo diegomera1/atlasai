@@ -122,7 +122,7 @@ def main() -> None:
     )
     parser.add_argument("--evaluate", action="store_true")
     split = parser.add_mutually_exclusive_group()
-    for name in ("holdout", "paired", "studio"):
+    for name in ("holdout", "paired", "studio", "cooperative"):
         split.add_argument(f"--{name}", dest="split", action="store_const", const=f"--{name}")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()

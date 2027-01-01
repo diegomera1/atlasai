@@ -32,12 +32,13 @@ def test_provider_outage_is_not_a_correct_abstention(
 
 def test_alternate_handbook_is_isolated_and_pairs_share_expected_labels(tmp_path: Path) -> None:
     seen: set[str] = set()
-    for name, count in [("paired", 32), ("studio-cases", 24)]:
+    for name, count in [("paired", 32), ("studio-cases", 24), ("cooperative-cases", 24)]:
         cat = Catalog(Settings(tmp_path / name))
         items = prepare_cases(cat, name)
         library = cat.library("reader")
-        assert len(library) == (6 if name == "studio-cases" else 11)
+        assert len(library) == (11 if name == "paired" else 6)
         assert all(x["slug"].startswith("studio-") == (name == "studio-cases") for x in library)
+        assert all(x["slug"].startswith("bike-") == (name == "cooperative-cases") for x in library)
         assert len(items) == count
         lookup = {item["id"]: item for item in items}
         assert len(lookup) == count
@@ -72,7 +73,7 @@ def test_saved_reports_match_source_files_and_can_be_recounted() -> None:
     from atlas.evaluate import percentile
 
     registry = {}
-    for name in ("cases", "holdout", "paired", "studio-cases"):
+    for name in ("cases", "holdout", "paired", "studio-cases", "cooperative-cases"):
         questions = json.loads((ROOT / "eval" / (name + ".json")).read_text())
         registry[hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest()] = (
             name,
@@ -81,7 +82,9 @@ def test_saved_reports_match_source_files_and_can_be_recounted() -> None:
     for key in REPORT_LABELS:
         report = json.loads((ROOT / "eval" / (key + ".json")).read_text())
         name, questions = registry[report["dataset_sha256"]]
-        corpus = ROOT / "eval" / "studio" if name == "studio-cases" else ROOT / "corpus"
+        corpus = (
+            ROOT / "eval" / name.removesuffix("-cases") if name.endswith("-cases") else ROOT / "corpus"
+        )
         raw = b"".join(p.read_bytes() for p in sorted(corpus.glob("*.md")))
         assert hashlib.sha256(raw).hexdigest() == report["corpus_sha256"]
         rows, totals = report["cases"], report["summary"]
