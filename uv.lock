@@ -110,7 +110,7 @@ requires-dist = [
     { name = "onnxruntime", specifier = ">=1.32,<2" },
     { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "pypdf", specifier = ">=7.4.2,<8" },
-    { name = "tokenizers", specifier = ">=0.22,<2" },
+    { name = "tokenizers", specifier = ">=1.0.1,<2" },
     { name = "uvicorn", specifier = ">=0.58,<0.59" },
 ]
 

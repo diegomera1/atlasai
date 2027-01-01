@@ -11,9 +11,19 @@ MODEL_DIR = Path(__file__).resolve().parents[1] / ".local" / "models"
 E5 = "intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3"
 QWEN = "Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077"
 FILES = [
-    (E5, "onnx/model.onnx", 470268510, "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665"),
+    (
+        E5,
+        "onnx/model.onnx",
+        470268510,
+        "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    ),
     (E5, "tokenizer.json", 17082730, "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"),
-    (QWEN, "Qwen3-1.7B-Q8_0.gguf", 1834426016, "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a"),
+    (
+        QWEN,
+        "Qwen3-1.7B-Q8_0.gguf",
+        1834426016,
+        "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    ),
 ]
 
 
@@ -40,9 +50,25 @@ def main() -> None:
             temp = target.with_suffix(target.suffix + ".part")
             print(f"Downloading {target.name} ({size:,} bytes)", flush=True)
             subprocess.run(
-                ["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3",
-                 "--max-time", "600", "--proto", "=https", "--proto-redir", "=https",
-                 f"https://huggingface.co/{base}/{remote}", "-o", str(temp)], check=True
+                [
+                    "curl",
+                    "--fail",
+                    "--silent",
+                    "--show-error",
+                    "--location",
+                    "--retry",
+                    "3",
+                    "--max-time",
+                    "600",
+                    "--proto",
+                    "=https",
+                    "--proto-redir",
+                    "=https",
+                    f"https://huggingface.co/{base}/{remote}",
+                    "-o",
+                    str(temp),
+                ],
+                check=True,
             )
             if not verified(temp, size, expected):
                 raise SystemExit(f"Integrity check failed for {target.name}")

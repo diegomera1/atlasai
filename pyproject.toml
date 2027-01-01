@@ -11,7 +11,7 @@ dependencies = [
   "onnxruntime>=1.32,<2",
   "pydantic>=2.14,<3",
   "pypdf>=7.4.2,<8",
-  "tokenizers>=0.22,<2",
+  "tokenizers>=1.0.1,<2",
   "uvicorn>=0.58,<0.59"
 ]
 
