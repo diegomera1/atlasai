@@ -170,3 +170,26 @@ def mismatch(question: str, quote: str) -> str | None:
         ):
             return "named_rate"
     return None
+
+
+def measurement_support(question: str, source: str) -> str | None:
+    """Limit the verifier to statements bearing the requested type of value.
+
+    None means the normal section verifier should be used. An empty string
+    means no statement carries the requested measurement. This is a filter,
+    never a source of text for an answer or a way to combine facts.
+    """
+    request = _plain(question)
+    tests = (
+        (_DURATION_REQUEST, _DURATION),
+        (_CLOCK_REQUEST, _CLOCK),
+        (_MONEY_REQUEST, _MONEY),
+        (_RATIO_REQUEST, _RATIO),
+    )
+    checks = [value for cue, value in tests if cue.search(request)]
+    if not checks:
+        return None
+    statements = re.split(r"(?<=[.!?;])\s+", source)
+    return " ".join(
+        statement for statement in statements if all(check.search(_plain(statement)) for check in checks)
+    )
