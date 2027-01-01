@@ -74,7 +74,10 @@ class Assistant:
                 shortlist = hits[:3]
                 candidates = dict(zip(string.ascii_uppercase[: len(shortlist)], shortlist, strict=True))
                 if use_model:
-                    options = {key: h.row["body"] for key, h in candidates.items()}
+                    options = {
+                        key: {"title": h.row["title"], "section": h.row["heading"], "text": h.row["body"]}
+                        for key, h in candidates.items()
+                    }
                     with self.model_lock:
                         executed = True
                         result = providers.select(self.settings, question, options)
