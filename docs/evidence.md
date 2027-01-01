@@ -2,7 +2,31 @@
 
 Initial run on 31 December 2026 in Ecuador. Extended checks on 1 January 2027 UTC. Local Apple silicon, macOS arm64, Python 3.12.14, ONNX Runtime CPU and llama.cpp build 12977. One inference slot with a 4,096-token context, a fixed seed of 24, temperature zero and reasoning off. Single-request measurements include retrieval, local provider calls when needed and evidence verification. They exclude server startup, initial corpus embedding, network deployment and the final trace write.
 
-## Bilingual checks and a second collection
+## Current local regression record
+
+The pipeline at **e66c973** ran multilingual E5 and Qwen3 4B Q4_K_M against clean, separate indexes. Model evaluation uses local disk to keep the R2 bridge out of the timing. The browser walkthrough uses a real local R2 binding.
+
+| Fixed set | Passed | Answers | Abstentions | Retrieval top 1 / top 5¹ | Median / p95 ms | Input / output tokens |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Development](../eval/cases-verified.json) | 30/30 | 18/18 | 6/6 | 18/18 | 1,459.43 / 1,924.29 | 11,091 / 1,027 |
+| [Earlier cases](../eval/holdout-verified.json) | 12/12 | 8/8 | 4/4 | 8/8 | 1,432.97 / 2,038.23 | 6,377 / 590 |
+| [Handbook pairs](../eval/paired-verified.json) | 32/32 | 16/16 | 16/16 | 14/16 | 1,418.72 / 2,098.87 | 16,538 / 1,397 |
+| [Print studio](../eval/studio-verified.json) | 24/24 | 12/12 | 12/12 | 11/12 | 974.71 / 1,969.00 | 10,170 / 716 |
+| [Cooperative](../eval/cooperative-verified.json) | 24/24 | 12/12 | 12/12 | 12/12 | 1,396.66 / 1,888.56 | 12,255 / 1,161 |
+| [Observatory](../eval/observatory-verified.json) | 24/24 | 12/12 | 12/12 | 12/12 | 1,704.68 / 1,921.95 | 13,015 / 1,541 |
+
+¹ Counts of answerable rows with the labeled fragment in the first position or among the first five. One of the 12 studio answers and two of the 16 paired handbook answers required a lower-ranked candidate.
+
+All 78 expected answers, 62 abstentions and six defined instruction probes matched their labels. The runs involved 135 queries with model inference, 243 calls, 69,446 input tokens and 6,432 output tokens. No external API charge was incurred. This excludes electricity, storage, bandwidth and time. All sets have been used for debugging. The totals do not estimate independent accuracy or service latency.
+
+### Failure history
+
+- [Handbook, five candidates](../eval/paired-results.json) passed 29 of 32. The first numeric guards raised the [same 32 cases](../eval/paired-checked.json) to 32. They also rejected an answerable Spanish proportion in a [new cooperative](../eval/cooperative-first.json), where 22 of 24 passed. The next review restored all 24.
+- Six synthetic observatory documents and 24 paired checks were committed at 05d98d7 after the first numeric rules were selected. The [first run](../eval/observatory-first.json) passed 18 of 24. All six mistakes asserted missing facts by reusing an unrelated price, retention period, opening time or refund deadline.
+- The [iteration log](../eval/verification-selection.json) records 35 runs across seven revisions. The strict verifier passed the 24 observatory cases and lost six previously supported answers. Retaining the section heading restored them but admitted four missing facts. A structured subject comparison left M03-es. The final weekday and location check blocked the clock time attached to the wrong entrance. See [ADR 004](adr/004-subject-and-measure.md).
+- [Earlier output](images/diagnostic.png) · [Withheld rate](images/withheld.png) · [Final observatory report](images/observatory.png). New, independently labeled cases are still needed.
+
+## Earlier bilingual checks and a second collection
 
 The [32 paired cases](../eval/paired.json) represent 16 questions in both English and Spanish. Eight underlying questions have a labeled section and fact. Eight ask about missing information near a related passage. The labels were fixed before the comparison. They became development data when used to choose the revision.
 
@@ -61,6 +85,8 @@ uv run --frozen python -m atlas.evaluate --paired --retrieval-only --output .loc
 uv run --frozen python scripts/serve.py --local-models --evaluate --paired --output .local/paired-check.json
 uv run --frozen python scripts/serve.py --local-models --evaluate --studio --output .local/studio-check.json
 uv run --frozen python scripts/serve.py --local-models --evaluate --output .local/retest.json
+uv run --frozen python scripts/serve.py --local-models --evaluate --cooperative --output .local/cooperative-check.json
+uv run --frozen python scripts/serve.py --local-models --evaluate --observatory --output .local/observatory-check.json
 uv run --frozen python scripts/serve.py --local-models --evaluate --holdout --output .local/retest-extra.json
 ```
 
@@ -68,9 +94,9 @@ uv run --frozen python scripts/serve.py --local-models --evaluate --holdout --ou
 
 ## Engineering checks
 
-- Sixteen pytest cases passed, including a generated synthetic text PDF, duplicate ingestion, immutable citations, stale and repeated approval, missing credentials, prompt guards, token reservation, incorrect quotes, and two actual stdio MCP sessions.
+- 59 pytest cases passed, including a generated synthetic text PDF, duplicate ingestion, immutable citations, stale and repeated approval, missing credentials, prompt guards, token reservation, incorrect quotes, and two actual stdio MCP sessions.
 - Four Vitest cases passed with binding doubles. Worker-side tests cover R2 integrity, the disabled cloud path, the gateway argument and vector namespaces. Real remote services were not contacted.
-- Five Playwright flows passed using the lexical fallback plus a real local R2 binding. They exercise source review, abstention, role changes, ingestion, byte comparison, revision updates, filtered evaluation results, mobile layout and selected axe checks.
+- Six Playwright flows passed using the lexical fallback plus a real local R2 binding. They exercise source review, abstention, role changes, ingestion, byte comparison, revision updates, filtered evaluation results, mobile layout and selected axe checks.
 - A separate Chrome walkthrough with both local models and R2 verified the displayed quote against the highlighted text. The independent MCP client also returned and resolved the hotel citation with both models active.
 - Python and UI checks passed after installation in a clean directory without weights. Ruff, mypy, TypeScript, Biome and the client build passed. OSV returned no matches among 59 PyPI and 190 npm version pairs during this review. No advisory lookup proves absence of security defects.
 

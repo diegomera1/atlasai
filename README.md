@@ -36,7 +36,7 @@ The second command verifies those files and starts a local-only language-model s
 2. Try the [Spanish question](docs/images/cross-language.png). The original English quote remains unchanged. Ask about the stock price to see an abstention.
 3. Use **Request review** on a source. Switch the demo role to Reviewer. Open Reviews and inspect the referenced revision. Only a deliberate human confirmation records a decision. It never modifies the source.
 4. As reviewer, upload a synthetic UTF-8 text, Markdown or text-based PDF. Upload a new revision. Previously issued citations still resolve to their own revision.
-5. In Evaluations, select **Bilingual review**, filter to failed Spanish questions and open B14-es. The quoted percentage is exact but describes the wrong metric. Then inspect the separate print-studio test.
+5. Open Evaluations. Compare B14-en in **Bilingual review** with **Handbook · final review**. The original pilot percentage is visible in the older run. The newer run explains why it withheld the answer. Compare **Observatory · first run** and **Observatory · final review** with the failed-only filter.
 
 [Initial view](docs/images/library-home.png) · [Instruction refusal](docs/images/blocked.png) · [Review queue](docs/images/review.png) · [Measured runs](docs/images/evaluation.png) · [Mobile](docs/images/mobile.png)
 
@@ -63,9 +63,9 @@ The optional Cloudflare path for embeddings, AI Gateway and Vectorize is disable
 
 ## Results and limits
 
-The selected pipeline matched **29 of 32 bilingual development cases** on the handbook and **24 of 24 checks** on a second, synthetic print-studio corpus. Each pair asks the same question in English and Spanish. The second corpus was fixed before selection and tested afterward. These counts cover two small authored collections. They do not estimate real-world accuracy. [Methods, failures and timings](docs/evidence.md)
+A five-candidate model originally passed **29 of 32** bilingual handbook checks. A literal quote about a pilot group gave the wrong rate. After adding measurement and subject checks, the same set passed **32 of 32**. The first separate observatory run still missed **6 of 24**. Comparing the subject and qualifying each clock time resolved the six observed failures.
 
-Three exact excerpts on the bilingual handbook were irrelevant to the requested fact. Two concerned the size of a pilot versus its conversion rate. The other concerned a handover time versus note retention. The viewer preserves those failures, prior model attempts and labeled references for independent review.
+The latest local run matched all **146 synthetic regression checks** across six sets. These include 78 supported questions, 62 missing facts and six instruction probes. The sets were reused during development. This score measures those fixtures only. [Raw reports, mistakes, timings and token counts](docs/evidence.md) · [Why the verifier changed](docs/adr/004-subject-and-measure.md)
 
 The system selects and checks an excerpt from one passage. It does not generate unrestricted advice, perform cross-document synthesis or guarantee that a document is true. The two inference calls share a model. Quarantine checks are limited patterns. Roles are intentionally selectable for this demonstration. Do not expose this service publicly.
 

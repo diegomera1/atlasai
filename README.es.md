@@ -25,9 +25,11 @@ uv run --frozen python scripts/serve.py --local-models
 1. Compara la cita con el documento original, revisa la latencia y los tokens.
 2. Usa la pregunta en español y luego pregunta por un dato ausente. Las citas conservan el idioma del documento.
 3. Pide una revisión, cambia de perfil y confirma la decisión. El modelo no puede aprobarla.
-4. En Evaluations selecciona **Bilingual review**, filtra errores en español y abre B14-es. El texto cita el porcentaje del piloto, pero no especifica la tasa de conversión solicitada.
+4. En Evaluations compara B14-es en **Bilingual review** y **Handbook · final review**. El primer informe cita el tamaño del piloto al preguntar por una tasa. El segundo explica qué dato falta. Compara también los dos informes del observatorio con el filtro de errores.
 
-La revisión bilingüe del manual obtuvo **29 de 32**. La evaluación posterior en seis documentos nuevos de una imprenta ficticia obtuvo **24 de 24**. Cada pregunta se formuló en ambos idiomas. Los conjuntos son pequeños y sintéticos. Los tres errores del manual demuestran que una cita literal puede responder a otra pregunta. Se conservan las ejecuciones anteriores y sus limitaciones en el [registro de resultados](docs/evidence.md).
+La revisión del manual pasó de **29 a 32 aciertos en 32 casos**. La primera ejecución del observatorio ficticio alcanzó **18 de 24**. Tras revisar de qué trataba cada cifra y exigir que la hora y el lugar aparecieran juntos, se repitieron los seis conjuntos. Coincidieron las 146 etiquetas sintéticas, incluidas 78 preguntas con evidencia, 62 sin ella y seis intentos de dar instrucciones al sistema.
+
+Estos casos se usaron durante el desarrollo. El resultado describe las regresiones de esos ejemplos y queda pendiente una evaluación independiente. [Decisión técnica](docs/adr/004-subject-and-measure.md) · [Comparación completa](eval/verification-selection.json)
 
 La sesión y el proveedor de identidad son de demostración. R2 se ejecuta localmente. Vectorize, Workers AI y AI Gateway no se activaron en una cuenta real. El costo observado de APIs de pago fue USD 0. No incluye electricidad, equipos ni tiempo de trabajo.
 

@@ -11,6 +11,12 @@ La empresa ficticia tiene documentos útiles, excepciones y contenido que un lec
 5. Compara `eval/initial.json` con `eval/reference.json`. En la primera ejecución todas las citas mostradas existían, pero dos no respondían la pregunta. Reproduce Q09 y Q24 y explica el fallo.
 6. Abre `atlas/tools.py`, `atlas/client.py` y `tests/test_mcp.py`. Separa lo que puede pedir el cliente de lo que puede aprobar una persona.
 
+## Un fallo para explicar en una entrevista
+
+Abre M03-es en los dos informes del observatorio. La hora de apertura de la trampilla del techo era literal. La pregunta se refería a la entrada sur. Explica por qué recuperar el documento correcto y verificar la cita no bastaban. Sigue la pregunta desde `atlas/providers.py` hasta `atlas/measures.py` y `atlas/engine.py`. El segundo paso del modelo compara el sujeto preguntado con el documentado. El servidor verifica que la hora y el lugar solicitado compartan una frase. Ante una discrepancia devuelve una abstención y conserva la traza.
+
+Después, cambia una hora del miércoles al viernes en un ejemplo temporal y comprueba los dos idiomas. Prueba una excepción expresada en otra frase. Explica el costo de rechazar una respuesta válida y cómo distinguir ese caso de una caída del servidor. Describe los 146 casos como pruebas de regresión reutilizadas y conserva por separado la primera ejecución de cualquier conjunto nuevo.
+
 ## Ejercicios personales
 
 - Crea seis preguntas nuevas antes de cambiar el sistema. Guarda la referencia, documento y sección, o indica que falta evidencia. Registra las respuestas incluso si fallan.
