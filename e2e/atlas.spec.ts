@@ -87,6 +87,7 @@ test('run explorer, keyboard access and mobile reflow', async ({ page: p }) => {
   await check(p)
   await p.locator('.starters button').first().click()
   await expect(p.locator('blockquote')).toBeVisible()
+  await expect(p.locator('.quote-scope')).toContainText('Search match only')
   await check(p)
   await tab(p, 'Evaluations')
   await p.getByLabel('Evaluation run').selectOption('holdout-results')

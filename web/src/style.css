@@ -585,6 +585,16 @@ nav button[aria-current] {
   margin: 18px 0;
   overflow-wrap: anywhere;
 }
+.answer .quote-scope {
+  font:
+    500 13px / 1.55 "Manrope Variable",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: #535e54;
+  max-width: 66ch;
+  margin: 10px 0 15px;
+}
 .citation {
   background: #fae8db;
   color: #933c23;

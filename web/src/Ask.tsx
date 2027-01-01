@@ -117,6 +117,10 @@ function Output({
         {citation ? (
           <>
             <blockquote>{result.answer}</blockquote>
+            <p className="quote-scope">
+              {trace.model_invoked ? 'Local model selection.' : 'Search match only.'} The words match the
+              source. Check that they answer the specific question.
+            </p>
             <button
               className="citation"
               type="button"
@@ -367,7 +371,7 @@ export function Ask({ session, docs, library }: { session: Session; docs: Doc[];
             <CheckCheck />
             <div>
               <b>Synthetic collection</b>
-              <p>Only accessible sources are searched. Unverified answers are withheld.</p>
+              <p>Only accessible sources are searched. Check each excerpt in its original context.</p>
             </div>
           </div>
         </aside>
