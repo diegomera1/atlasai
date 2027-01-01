@@ -13,7 +13,7 @@ from .config import Problem, Role
 from .content import is_instruction
 from .retrieval import Hit
 
-SLOT_LIMIT = 4096
+SLOT_LIMIT = 2 * 4096  # Retrieval selection and optional evidence check.
 
 
 class Assistant:
@@ -68,19 +68,19 @@ class Assistant:
         citation = None
         answer = ""
         executed = False
+        calls = 0
         try:
             if ready:
-                candidates = dict(zip(string.ascii_uppercase[: len(hits)], hits, strict=True))
+                shortlist = hits[:3]
+                candidates = dict(zip(string.ascii_uppercase[: len(shortlist)], shortlist, strict=True))
                 if use_model:
-                    options = {
-                        key: f"{h.row['title']} / {h.row['heading']}\n{h.row['body']}"
-                        for key, h in candidates.items()
-                    }
+                    options = {key: h.row["body"] for key, h in candidates.items()}
                     with self.model_lock:
                         executed = True
                         result = providers.select(self.settings, question, options)
                     input_tokens = result.input_tokens
                     output_tokens = result.output_tokens
+                    calls = result.model_calls
                     hit = candidates.get(result.choice)
                     quote = result.quote.strip().strip('"')
                 else:
@@ -112,6 +112,7 @@ class Assistant:
                 "search": self.settings.search,
                 "selector": self.settings.selector,
                 "model_invoked": executed,
+                "model_calls": calls,
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
                 "billed_usd": None if self.settings.search == "cloud" else 0.0,

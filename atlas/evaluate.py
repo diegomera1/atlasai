@@ -113,7 +113,8 @@ def evaluate(assistant: Assistant, cases: list[dict[str, Any]]) -> dict[str, Any
             "citations": len(answered),
             "exact_quotes": sum(r["exact_quote"] for r in answered),
             "relevant_citations": sum(r["relevant_source"] for r in answered),
-            "model_calls": len(timed),
+            "model_queries": len(timed),
+            "model_calls": sum(r["model_calls"] for r in report),
             "input_tokens": sum(r["input_tokens"] for r in report if r["input_tokens"] is not None)
             if timed
             else None,
@@ -134,11 +135,12 @@ def evaluate(assistant: Assistant, cases: list[dict[str, Any]]) -> dict[str, Any
 def main() -> None:
     command = argparse.ArgumentParser()
     command.add_argument("--local-models", action="store_true")
+    command.add_argument("--holdout", action="store_true")
     command.add_argument("--output", type=Path, default=ROOT / ".local" / "results.json")
     args = command.parse_args()
     work = ROOT / ".local"
     work.mkdir(exist_ok=True)
-    cases = json.loads((ROOT / "eval/cases.json").read_text())
+    cases = json.loads((ROOT / "eval" / ("holdout.json" if args.holdout else "cases.json")).read_text())
     with tempfile.TemporaryDirectory(dir=work) as temp:
         config = Settings(
             data=Path(temp),
