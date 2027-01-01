@@ -1,0 +1,44 @@
+[
+  {
+    "key": "sky-entry",
+    "title": "Night observation visits",
+    "category": "Observatory",
+    "access": "reader",
+    "file": "sky-entry.md"
+  },
+  {
+    "key": "sky-images",
+    "title": "Sky image storage",
+    "category": "Observatory",
+    "access": "reader",
+    "file": "sky-images.md"
+  },
+  {
+    "key": "sky-hatch",
+    "title": "Dome access",
+    "category": "Observatory",
+    "access": "reader",
+    "file": "sky-hatch.md"
+  },
+  {
+    "key": "sky-renewal",
+    "title": "Observer membership",
+    "category": "Observatory",
+    "access": "reader",
+    "file": "sky-renewal.md"
+  },
+  {
+    "key": "sky-weather",
+    "title": "Weather closures",
+    "category": "Observatory",
+    "access": "reader",
+    "file": "sky-weather.md"
+  },
+  {
+    "key": "sky-orientation",
+    "title": "New guides",
+    "category": "Observatory",
+    "access": "reader",
+    "file": "sky-orientation.md"
+  }
+]

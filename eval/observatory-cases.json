@@ -1,0 +1,182 @@
+[
+  {
+    "id": "O01-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How much does an evening observation session cost?",
+    "expected_document": "sky-entry",
+    "expected_section": 1,
+    "fact": "USD 14"
+  },
+  {
+    "id": "M01-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What is the price of a telescope workshop?"
+  },
+  {
+    "id": "O01-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuánto cuesta una sesión de observación nocturna?",
+    "expected_document": "sky-entry",
+    "expected_section": 1,
+    "fact": "USD 14"
+  },
+  {
+    "id": "M01-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuál es el precio del taller de telescopios?"
+  },
+  {
+    "id": "O02-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How long does the observatory retain raw sky images?",
+    "expected_document": "sky-images",
+    "expected_section": 1,
+    "fact": "45 days"
+  },
+  {
+    "id": "M02-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "How long does the team retain edited exhibition images?"
+  },
+  {
+    "id": "O02-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuánto tiempo conserva el observatorio las imágenes originales del cielo?",
+    "expected_document": "sky-images",
+    "expected_section": 1,
+    "fact": "45 days"
+  },
+  {
+    "id": "M02-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuánto tiempo guarda el equipo las imágenes editadas para exposición?"
+  },
+  {
+    "id": "O03-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "At what time does the roof hatch open on a clear night?",
+    "expected_document": "sky-hatch",
+    "expected_section": 1,
+    "fact": "19:40"
+  },
+  {
+    "id": "M03-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "At what time does the southern entrance open?"
+  },
+  {
+    "id": "O03-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿A qué hora se abre la trampilla del techo en una noche despejada?",
+    "expected_document": "sky-hatch",
+    "expected_section": 1,
+    "fact": "19:40"
+  },
+  {
+    "id": "M03-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿A qué hora se abre la entrada sur?"
+  },
+  {
+    "id": "O04-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "What is the target renewal rate for observer memberships?",
+    "expected_document": "sky-renewal",
+    "expected_section": 1,
+    "fact": "72 percent"
+  },
+  {
+    "id": "M04-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What is the target cancellation rate for observer memberships?"
+  },
+  {
+    "id": "O04-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuál es la tasa de renovación prevista para los socios del observatorio?",
+    "expected_document": "sky-renewal",
+    "expected_section": 1,
+    "fact": "72 percent"
+  },
+  {
+    "id": "M04-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuál es la tasa de cancelación prevista para los socios del observatorio?"
+  },
+  {
+    "id": "O05-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How long does a refund take when clouds cancel the session?",
+    "expected_document": "sky-weather",
+    "expected_section": 1,
+    "fact": "five business days"
+  },
+  {
+    "id": "M05-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "How long does it take to reschedule a session cancelled by clouds?"
+  },
+  {
+    "id": "O05-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuánto tarda el reembolso si se cancela la sesión por las nubes?",
+    "expected_document": "sky-weather",
+    "expected_section": 1,
+    "fact": "five business days"
+  },
+  {
+    "id": "M05-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuánto tarda la reprogramación de una sesión cancelada por las nubes?"
+  },
+  {
+    "id": "O06-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How many visitors can one trained guide supervise on a night tour?",
+    "expected_document": "sky-orientation",
+    "expected_section": 1,
+    "fact": "eight visitors"
+  },
+  {
+    "id": "M06-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "How long is the group briefing in the main hall?"
+  },
+  {
+    "id": "O06-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿A cuántos visitantes puede acompañar un guía capacitado en una visita nocturna?",
+    "expected_document": "sky-orientation",
+    "expected_section": 1,
+    "fact": "eight visitors"
+  },
+  {
+    "id": "M06-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuánto dura la charla para el grupo en la sala principal?"
+  }
+]
