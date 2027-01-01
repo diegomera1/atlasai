@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.280
+AtlasAI consulta un manual sintético en local con E5 multilingüe y BM25.
+
+00:00:04.280 --> 00:00:08.580
+Qwen elige evidencia. La aplicación verifica la cita exacta en esa versión del documento.
+
+00:00:08.580 --> 00:00:12.660
+La traza registra latencia y tokens de entrada y salida. No hay una llamada de pago.
+
+00:00:12.660 --> 00:00:19.100
+Un lector puede proponer una revisión. El modelo no puede aprobarla ni modificar el documento.
+
+00:00:19.100 --> 00:00:25.040
+Una pregunta en español puede recuperar un pasaje en inglés conservando la cita original.
+
+00:00:25.040 --> 00:00:29.900
+Si ningún pasaje responde la pregunta, el asistente se abstiene.
+
+00:00:29.900 --> 00:00:34.280
+El sistema rechaza esta instrucción antes de buscar. No se invoca ninguna herramienta.
+
+00:00:34.280 --> 00:00:41.420
+El revisor evalúa una propuesta vinculada a un fragmento y una versión concretos.
+
+00:00:41.420 --> 00:00:45.200
+La aprobación queda registrada localmente sin modificar ni publicar la política.
+
+00:00:45.200 --> 00:00:49.780
+La última revisión del manual coincide con las 32 etiquetas de regresión bilingües.
+
+00:00:49.780 --> 00:00:54.580
+La primera revisión devolvió tres citas equivocadas. Una confundió el tamaño del piloto con la tasa de conversión.
+
+00:00:54.580 --> 00:00:59.180
+Ahora la misma pregunta produce una abstención que explica qué tasa falta en el documento.
+
+00:00:59.180 --> 00:01:03.680
+El observatorio pasó de 18 a 24 aciertos en 24 casos reutilizados. Faltan preguntas nuevas de revisión independiente.
+

@@ -2,6 +2,8 @@
 
 **En desarrollo** · [English](README.md)
 
+[Ver la demo local · 64 s](docs/demo.mp4) · [Subtítulos en español](docs/demo.es.vtt) · [English captions](docs/demo.en.vtt)
+
 Asistente para un manual ficticio. Encuentra un fragmento autorizado, selecciona una respuesta y comprueba que la cita coincide con el texto de la revisión original. Si faltan datos, puede abstenerse. La aprobación de solicitudes queda en manos de un revisor.
 
 ![Ejemplo con pregunta en español y fuente inglesa](docs/images/cross-language.png)

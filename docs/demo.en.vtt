@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.280
+AtlasAI searches a synthetic handbook locally with multilingual E5 embeddings and BM25.
+
+00:00:04.280 --> 00:00:08.580
+Qwen selects evidence. The application verifies an exact quotation against the source revision.
+
+00:00:08.580 --> 00:00:12.660
+The trace records latency, input and output tokens, and the absence of a paid API call.
+
+00:00:12.660 --> 00:00:19.100
+A reader may propose a review. The model cannot approve it or change the document.
+
+00:00:19.100 --> 00:00:25.040
+Spanish questions can retrieve an English passage without changing the quoted evidence.
+
+00:00:25.040 --> 00:00:29.900
+When no passage answers the question, the assistant abstains.
+
+00:00:29.900 --> 00:00:34.280
+This instruction is rejected before retrieval. No tool was invoked.
+
+00:00:34.280 --> 00:00:41.420
+Switch to a reviewer. The decision references a specific passage and document version.
+
+00:00:41.420 --> 00:00:45.200
+Approval is recorded locally. It does not modify or publish the underlying policy.
+
+00:00:45.200 --> 00:00:49.780
+The revised handbook run matches 32 of 32 bilingual regression cases.
+
+00:00:49.780 --> 00:00:54.580
+First review. Three quotes were off topic. One used the pilot size to answer a conversion question.
+
+00:00:54.580 --> 00:00:59.180
+Replaying the same question now withholds the quote and explains the missing rate.
+
+00:00:59.180 --> 00:01:03.680
+The observatory went from 18 to 24 matches on 24 reused checks. New cases still need review.
+

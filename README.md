@@ -2,6 +2,8 @@
 
 **In development** · Verified local demonstration · [Español](README.es.md)
 
+[Watch the local demo · 64 s](docs/demo.mp4) · [English captions](docs/demo.en.vtt) · [Subtítulos en español](docs/demo.es.vtt)
+
 A handbook assistant for questions where the source matters more than fluent phrasing. The browser displays a literal answer beside the exact document revision, paragraph and offset. A reviewer can inspect a proposal. Neither the model nor the MCP tools can approve it.
 
 ![Question with a highlighted source and recorded latency](docs/images/evidence.png)
