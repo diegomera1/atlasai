@@ -32,13 +32,19 @@ def test_provider_outage_is_not_a_correct_abstention(
 
 def test_alternate_handbook_is_isolated_and_pairs_share_expected_labels(tmp_path: Path) -> None:
     seen: set[str] = set()
-    for name, count in [("paired", 32), ("studio-cases", 24), ("cooperative-cases", 24)]:
+    for name, count in [
+        ("paired", 32),
+        ("studio-cases", 24),
+        ("cooperative-cases", 24),
+        ("observatory-cases", 24),
+    ]:
         cat = Catalog(Settings(tmp_path / name))
         items = prepare_cases(cat, name)
         library = cat.library("reader")
         assert len(library) == (11 if name == "paired" else 6)
         assert all(x["slug"].startswith("studio-") == (name == "studio-cases") for x in library)
         assert all(x["slug"].startswith("bike-") == (name == "cooperative-cases") for x in library)
+        assert all(x["slug"].startswith("sky-") == (name == "observatory-cases") for x in library)
         assert len(items) == count
         lookup = {item["id"]: item for item in items}
         assert len(lookup) == count
@@ -73,7 +79,7 @@ def test_saved_reports_match_source_files_and_can_be_recounted() -> None:
     from atlas.evaluate import percentile
 
     registry = {}
-    for name in ("cases", "holdout", "paired", "studio-cases", "cooperative-cases"):
+    for name in ("cases", "holdout", "paired", "studio-cases", "cooperative-cases", "observatory-cases"):
         questions = json.loads((ROOT / "eval" / (name + ".json")).read_text())
         registry[hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest()] = (
             name,

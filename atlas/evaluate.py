@@ -25,7 +25,7 @@ def percentile(values: list[float], fraction: float) -> float:
 def corpus_path(name: str) -> Path:
     if name in {"cases", "holdout", "paired"}:
         return ROOT / "corpus"
-    if name in {"studio-cases", "cooperative-cases"}:
+    if name in {"studio-cases", "cooperative-cases", "observatory-cases"}:
         return ROOT / "eval" / name.removesuffix("-cases")
     raise ValueError("Unknown evaluation dataset")
 
@@ -33,7 +33,7 @@ def corpus_path(name: str) -> Path:
 def prepare_cases(catalog: Catalog, name: str) -> list[dict[str, Any]]:
     """Seed a disposable, single-corpus evaluation catalog."""
     directory = corpus_path(name)
-    if name in {"studio-cases", "cooperative-cases"}:
+    if name in {"studio-cases", "cooperative-cases", "observatory-cases"}:
         for item in json.loads((directory / "manifest.json").read_text()):
             catalog.ingest(
                 slug=item["key"],
@@ -176,6 +176,7 @@ def main() -> None:
     split.add_argument("--paired", dest="dataset", action="store_const", const="paired")
     split.add_argument("--studio", dest="dataset", action="store_const", const="studio-cases")
     split.add_argument("--cooperative", dest="dataset", action="store_const", const="cooperative-cases")
+    split.add_argument("--observatory", dest="dataset", action="store_const", const="observatory-cases")
     command.set_defaults(dataset="cases")
     command.add_argument("--output", type=Path, default=ROOT / ".local" / "results.json")
     args = command.parse_args()
