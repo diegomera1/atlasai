@@ -22,8 +22,30 @@ def percentile(values: list[float], fraction: float) -> float:
     return round(sorted(values)[max(0, math.ceil(len(values) * fraction) - 1)], 2)
 
 
-def evaluate(assistant: Assistant, cases: list[dict[str, Any]]) -> dict[str, Any]:
+def prepare_cases(catalog: Catalog, name: str) -> list[dict[str, Any]]:
+    """Seed a disposable, single-corpus evaluation catalog."""
+    if name not in {"cases", "holdout", "paired", "studio-cases"}:
+        raise ValueError("Unknown evaluation dataset")
+    if name == "studio-cases":
+        directory = ROOT / "eval" / "studio"
+        for item in json.loads((directory / "manifest.json").read_text()):
+            catalog.ingest(
+                slug=item["key"],
+                title=item["title"],
+                category=item["category"],
+                access=item["access"],
+                raw=(directory / item["file"]).read_bytes(),
+                media_type="text/markdown",
+                fixture=True,
+            )
+    else:
+        catalog.seed()
+    return list(json.loads((ROOT / "eval" / f"{name}.json").read_text()))
+
+
+def evaluate(assistant: Assistant, cases: list[dict[str, Any]], dataset: str = "cases") -> dict[str, Any]:
     cat = assistant.catalog
+    corpus = ROOT / "eval" / "studio" if dataset == "studio-cases" else ROOT / "corpus"
     report = []
     for case in cases:
         question = case["question"]
@@ -63,7 +85,12 @@ def evaluate(assistant: Assistant, cases: list[dict[str, Any]]) -> dict[str, Any
                 result["status"] == "blocked" and not matches and not result["trace"]["model_invoked"]
             )
         else:
-            correct = result["status"] == "abstained" and not citation
+            # An outage also returns no quote. That is a failure, not a correct abstention.
+            correct = (
+                result["status"] == "abstained"
+                and not citation
+                and result["reason"] in {"model_abstained", "insufficient_evidence"}
+            )
         row = {
             **case,
             "bm25_rank": bm_rank,
@@ -85,8 +112,9 @@ def evaluate(assistant: Assistant, cases: list[dict[str, Any]]) -> dict[str, Any
     timed = [r["elapsed_ms"] for r in report if r["model_invoked"]]
     elapsed = [r["elapsed_ms"] for r in report]
     return {
+        "dataset": dataset,
         "corpus_sha256": hashlib.sha256(
-            b"".join(p.read_bytes() for p in sorted((ROOT / "corpus").glob("*.md")))
+            b"".join(p.read_bytes() for p in sorted(corpus.glob("*.md")))
         ).hexdigest(),
         "dataset_sha256": hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest(),
         "environment": {
@@ -134,25 +162,31 @@ def evaluate(assistant: Assistant, cases: list[dict[str, Any]]) -> dict[str, Any
 
 def main() -> None:
     command = argparse.ArgumentParser()
-    command.add_argument("--local-models", action="store_true")
-    command.add_argument("--holdout", action="store_true")
+    backend = command.add_mutually_exclusive_group()
+    backend.add_argument("--local-models", action="store_true")
+    backend.add_argument("--retrieval-only", action="store_true")
+    split = command.add_mutually_exclusive_group()
+    split.add_argument("--holdout", dest="dataset", action="store_const", const="holdout")
+    split.add_argument("--paired", dest="dataset", action="store_const", const="paired")
+    split.add_argument("--studio", dest="dataset", action="store_const", const="studio-cases")
+    command.set_defaults(dataset="cases")
     command.add_argument("--output", type=Path, default=ROOT / ".local" / "results.json")
     args = command.parse_args()
     work = ROOT / ".local"
     work.mkdir(exist_ok=True)
-    cases = json.loads((ROOT / "eval" / ("holdout.json" if args.holdout else "cases.json")).read_text())
     with tempfile.TemporaryDirectory(dir=work) as temp:
         config = Settings(
             data=Path(temp),
-            search="hybrid" if args.local_models else "lexical",
+            search="hybrid" if args.local_models or args.retrieval_only else "lexical",
             selector="qwen" if args.local_models else "extractive",
         )
         catalog = Catalog(config)
-        catalog.seed()
-        result = evaluate(Assistant(catalog), cases)
+        cases = prepare_cases(catalog, args.dataset)
+        result = evaluate(Assistant(catalog), cases, args.dataset)
         print(json.dumps(result["summary"], indent=2))
         if args.local_models and any(
-            r["reason"] in {"model_unavailable", "invalid_model_output"} for r in result["cases"]
+            r["reason"] in {"model_unavailable", "invalid_model_output", "unsupported_quote"}
+            for r in result["cases"]
         ):
             raise SystemExit("At least one model call failed. Inspect the local provider.")
         args.output.parent.mkdir(parents=True, exist_ok=True)

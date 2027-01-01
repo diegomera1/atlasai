@@ -121,7 +121,9 @@ def main() -> None:
         "--test", action="store_true", help="Start on isolated browser-test ports with ephemeral data"
     )
     parser.add_argument("--evaluate", action="store_true")
-    parser.add_argument("--holdout", action="store_true")
+    split = parser.add_mutually_exclusive_group()
+    for name in ("holdout", "paired", "studio"):
+        split.add_argument(f"--{name}", dest="split", action="store_const", const=f"--{name}")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     base = ROOT / ".local"
@@ -162,8 +164,8 @@ def main() -> None:
             cmd = [sys.executable, "-m", "atlas.evaluate"]
             if args.local_models:
                 cmd.append("--local-models")
-            if args.holdout:
-                cmd.append("--holdout")
+            if args.split:
+                cmd.append(args.split)
             if args.output:
                 cmd.extend(["--output", str(args.output.resolve())])
             subprocess.run(cmd, cwd=ROOT, check=True)
