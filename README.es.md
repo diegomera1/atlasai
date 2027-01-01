@@ -36,3 +36,11 @@ Estos casos se usaron durante el desarrollo. El resultado describe las regresion
 La sesión y el proveedor de identidad son de demostración. R2 se ejecuta localmente. Vectorize, Workers AI y AI Gateway no se activaron en una cuenta real. El costo observado de APIs de pago fue USD 0. No incluye electricidad, equipos ni tiempo de trabajo.
 
 [Pruebas](docs/evidence.md) · [Guía de entrevista](docs/study.md) · [Herramientas MCP](docs/mcp.md) · [Participación de IA](docs/AI-ASSISTANCE.md)
+
+## Recorrido técnico
+
+![¿La cita demuestra la respuesta?](docs/decision.es.svg)
+
+Revisa B14-es. Una frase real indica el tamaño del piloto y omite la tasa mínima de conversión. Se comprueban el sujeto, la medida, la versión del documento y el texto exacto. Se conservan los errores previos y el resultado del ajuste.
+
+[Pruebas y resultados](docs/evidence.md) · [Guía de estudio](docs/study.md) · [Asistencia de IA](docs/AI-ASSISTANCE.md)

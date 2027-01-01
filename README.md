@@ -42,6 +42,14 @@ The second command verifies those files and starts a local-only language-model s
 
 [Initial view](docs/images/library-home.png) · [Instruction refusal](docs/images/blocked.png) · [Review queue](docs/images/review.png) · [Measured runs](docs/images/evaluation.png) · [Mobile](docs/images/mobile.png)
 
+## Engineering walkthrough
+
+![Does the quote prove the answer?](docs/decision.en.svg)
+
+Inspect B14-es. A real sentence gives the pilot size but omits the conversion threshold. The verifier checks the subject, measurement, source version and literal quote. Earlier failures are preserved alongside the final results. These cases were used during development.
+
+[Reproduce the checks](docs/evidence.md) · [Study guide](docs/study.md) · [AI assistance](docs/AI-ASSISTANCE.md)
+
 ## Architecture
 
 ```mermaid
