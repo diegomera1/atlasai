@@ -1,0 +1,86 @@
+[
+  {
+    "key": "travel",
+    "title": "Business travel handbook",
+    "category": "Operations",
+    "access": "reader",
+    "file": "travel.md"
+  },
+  {
+    "key": "home-office",
+    "title": "Remote workspace policy",
+    "category": "People",
+    "access": "reader",
+    "file": "home-office.md"
+  },
+  {
+    "key": "leave",
+    "title": "Time away",
+    "category": "People",
+    "access": "reader",
+    "file": "leave.md"
+  },
+  {
+    "key": "shipping",
+    "title": "Fulfillment and dispatch",
+    "category": "Operations",
+    "access": "reader",
+    "file": "shipping.md"
+  },
+  {
+    "key": "returns",
+    "title": "Customer returns",
+    "category": "Support",
+    "access": "reader",
+    "file": "returns.md"
+  },
+  {
+    "key": "support",
+    "title": "Customer support playbook",
+    "category": "Support",
+    "access": "reader",
+    "file": "support.md"
+  },
+  {
+    "key": "purchases",
+    "title": "Purchasing rules",
+    "category": "Finance",
+    "access": "reader",
+    "file": "purchases.md"
+  },
+  {
+    "key": "learning",
+    "title": "Learning and conferences",
+    "category": "People",
+    "access": "reader",
+    "file": "learning.md"
+  },
+  {
+    "key": "continuity",
+    "title": "Service continuity standard",
+    "category": "Engineering",
+    "access": "reader",
+    "file": "continuity.md"
+  },
+  {
+    "key": "release",
+    "title": "Deployment guide",
+    "category": "Engineering",
+    "access": "reader",
+    "file": "release.md"
+  },
+  {
+    "key": "handovers",
+    "title": "Supplier correspondence",
+    "category": "Operations",
+    "access": "reader",
+    "file": "handovers.md"
+  },
+  {
+    "key": "finance-private",
+    "title": "Finance review notes",
+    "category": "Restricted",
+    "access": "reviewer",
+    "file": "finance-private.md"
+  }
+]
