@@ -2,16 +2,22 @@ import { useQuery } from '@tanstack/react-query'
 import { ChartNoAxesColumn, Check, ChevronDown, X } from 'lucide-react'
 import { useState } from 'react'
 import { ErrorBox } from './Common'
-import { api, ms, type Report } from './client'
+import { api, evidenceGap, ms, type Report } from './client'
 
 function describe(key: string) {
-  if (key === 'studio-results') {
+  if (key.startsWith('observatory-')) {
+    return 'The first run on six synthetic observatory documents missed six questions. The same 12 bilingual pairs were reused to check the revision.'
+  }
+  if (key.startsWith('cooperative-')) {
+    return 'Twelve paired questions on a fictional bicycle cooperative. The first two errors helped refine checks for proportions and waiting times.'
+  }
+  if (key.startsWith('studio-')) {
     return 'Six synthetic print-studio documents were kept separate from the handbook. This run uses 12 questions, each asked in both English and Spanish.'
   }
   if (key.startsWith('paired-')) {
     return 'Eight answerable questions and eight missing facts, each in English and Spanish. These handbook cases guided the second round of development.'
   }
-  if (key === 'holdout-results' || key === 'added-regression') {
+  if (key.startsWith('holdout-') || key === 'added-regression') {
     return 'Twelve questions on the same fictional handbook. They were set aside during the original development and later reused to check for regressions.'
   }
   return 'Thirty questions used during initial development on the synthetic handbook. The first runs are preserved, including their failed cases.'
@@ -123,7 +129,10 @@ export function Evaluation() {
             </b>
           </div>
           <div className="between">
-            Paid APIs <b>$0 local</b>
+            Paid APIs{' '}
+            <b>
+              {v.billed_usd === 0 ? '$0 local' : v.billed_usd == null ? 'Unknown' : `$${v.billed_usd}`}
+            </b>
           </div>
         </section>
       </div>
@@ -183,7 +192,7 @@ export function Evaluation() {
             <ChevronDown size={15} />
           </summary>
           <div>
-            <p>{r.answer || 'No answer returned.'}</p>
+            <p>{r.answer || evidenceGap(r.missing_measure) || 'No answer returned.'}</p>
             <small>
               Observed {r.observed} · {r.reason.replaceAll('_', ' ')} · Expected{' '}
               {r.expected_document ? `${r.expected_document} §${r.expected_section}` : r.kind} ·

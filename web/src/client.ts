@@ -54,6 +54,7 @@ export type Trace = {
   search: string
   selector: string
   model_invoked: boolean
+  missing_measure?: string | null
 }
 export type Answer = {
   id: string
@@ -79,6 +80,7 @@ export type Proposal = {
   created_at: number
 }
 export type Summary = {
+  billed_usd?: number | null
   total: number
   passed: number
   answerable: number
@@ -107,6 +109,7 @@ export type Case = {
   id: string
   language?: 'en' | 'es'
   kind: string
+  missing_measure?: string | null
   question: string
   expected_document?: string
   expected_section?: number
@@ -125,6 +128,19 @@ export type Report = {
   cases: Case[]
   dataset_sha256: string
 }
+const gaps: Record<string, string> = {
+  amount: 'The passage does not establish the requested amount.',
+  duration: 'The passage does not give a duration for this activity.',
+  clock: 'The passage gives no specific time for this event.',
+  clock_scope: 'The quoted time is for a different day or location.',
+  ratio: 'The passage lacks the requested proportion.',
+  named_rate: 'The quoted percentage does not establish the requested rate.',
+}
+export function evidenceGap(measure?: string | null) {
+  if (measure && Object.hasOwn(gaps, measure)) return gaps[measure]
+  return null
+}
+
 const messages: Record<string, string> = {
   invalid_csrf: 'This session changed. Reload before retrying.',
   not_found: 'This item is unavailable in the current role.',

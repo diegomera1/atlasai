@@ -18,6 +18,7 @@ import {
   api,
   cache,
   type Doc,
+  evidenceGap,
   type Marker,
   ms,
   post,
@@ -134,7 +135,11 @@ function Output({
             </button>
           </>
         ) : (
-          <p>{reasons[result.reason] ?? 'No verifiable passage was returned.'}</p>
+          <p>
+            {evidenceGap(trace.missing_measure) ??
+              reasons[result.reason] ??
+              'No verifiable passage was returned.'}
+          </p>
         )}
       </div>
       <div className="trace">
