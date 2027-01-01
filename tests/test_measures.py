@@ -48,6 +48,22 @@ from atlas.measures import mismatch
             "duration",
         ),
         ("What occupancy rate was reported?", "The occupancy rate was 80.5 percent.", None),
+        (
+            "¿Qué porcentaje de paneles se inspecciona?",
+            "Inspect six percent of all incoming panels.",
+            None,
+        ),
+        ("What percentage of orders are reviewed?", "Orders are reviewed in 6 days.", "ratio"),
+        (
+            "¿Cuánto tiempo puede permanecer un envío en el depósito?",
+            "Retain each signed record for 30 days.",
+            "duration",
+        ),
+        (
+            "How long may a parcel remain in a depot?",
+            "Packages may remain in the depot for 72 hours.",
+            None,
+        ),
     ],
 )
 def test_required_measurement(request_text: str, evidence: str, missing: str | None) -> None:

@@ -48,7 +48,10 @@ _MONEY = re.compile(
 )
 _CLOCK_REQUEST = re.compile(r"\b(?:at what time|what time (?:is|do|does|will)|a que hora)\b")
 _CLOCK = re.compile(r"\b(?:\d{1,2}:\d{2}|\d{1,2}\s*(?:am|pm)|midnight|noon|mediodia|medianoche)\b")
-_RATE_PATTERN = re.compile(r"\b([a-z]+)\s+rate\b|\b(?:tasa|indice|porcentaje)\s+de\s+([a-z]+)\b")
+_RATIO_REQUEST = re.compile(
+    r"\b(?:what (?:fraction|proportion|percentage|percent)|que (?:porcentaje|proporcion|fraccion))\b"
+)
+_RATE_PATTERN = re.compile(r"\b([a-z]+)\s+rate\b|\b(?:tasa|indice)\s+de\s+([a-z]+)\b")
 _RATIO = re.compile(_NUMBER + r"\s*(?:%|percent\b|por ciento\b|per\s+\d+|de cada\s+\d+)")
 _GENERIC = {
     "a",
@@ -115,6 +118,9 @@ def _metric_key(term: str) -> str:
 # Timing must qualify the requested activity when it can be identified. A
 # retention period is not a deadline for reviewing or responding to a record.
 _ACTIVITIES = (
+    re.compile(
+        r"\b(?:remain\w*|stay\w*|wait\w*|await\w*|unclaimed|pickup|pick up|permanec\w*|quedar\w*|espera\w*|recog\w*)\b"
+    ),
     re.compile(r"\b(?:review\w*|revis\w*|audit\w*|inspect\w*|inspecc\w*)\b"),
     re.compile(
         r"\b(?:retain\w*|retention|preserv\w*|archive\w*|keep|kept|hold|held|reserv\w*|conserv\w*|guard\w*|retenc\w*)\b"
@@ -128,7 +134,13 @@ def _has_duration(question: str, statements: list[str]) -> bool:
     supported = [line for line in statements if _DURATION.search(line)]
     if not supported:
         return False
-    activity = next((pattern for pattern in _ACTIVITIES if pattern.search(question)), None)
+    # Prefer the action actually asked about over secondary verbs in the question.
+    found = [
+        (match.start(), index)
+        for index, pattern in enumerate(_ACTIVITIES)
+        if (match := pattern.search(question))
+    ]
+    activity = _ACTIVITIES[min(found)[1]] if found else None
     if activity is None:
         return True
     return any(activity.search(line) for line in supported)
@@ -144,6 +156,8 @@ def mismatch(question: str, quote: str) -> str | None:
         return "amount"
     if _CLOCK_REQUEST.search(request) and not _CLOCK.search(evidence):
         return "clock"
+    if _RATIO_REQUEST.search(request) and not _RATIO.search(evidence):
+        return "ratio"
     for match in _RATE_PATTERN.finditer(request):
         term = _metric_key(match[1] or match[2])
         if term in _GENERIC:
