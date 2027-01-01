@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "atlasai-object-bridge",
+  "compatibility_date": "2026-12-15",
+  "main": "worker/index.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "r2_buckets": [
+    {
+      "binding": "SOURCES",
+      "bucket_name": "atlasai-local-objects"
+    }
+  ],
+  "vars": {
+    "REMOTE_AI": "disabled"
+  }
+}

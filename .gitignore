@@ -28,3 +28,8 @@ playwright-report/
 *.key
 *.har
 .DS_Store
+.dist/
+.dev.vars
+.dev.vars.*
+.vscode/
+.idea/
