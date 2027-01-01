@@ -1,0 +1,182 @@
+[
+  {
+    "id": "S01-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "What colour ink does the designer use to sign off on the proof?",
+    "expected_document": "studio-proof",
+    "expected_section": 1,
+    "fact": "violet ink"
+  },
+  {
+    "id": "U01-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What is the fee for a corrected proof?"
+  },
+  {
+    "id": "S01-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Con qué color de tinta firma el diseñador la prueba de impresión?",
+    "expected_document": "studio-proof",
+    "expected_section": 1,
+    "fact": "violet ink"
+  },
+  {
+    "id": "U01-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuánto se cobra por una prueba de impresión corregida?"
+  },
+  {
+    "id": "S02-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "When should the coordinator order more ink?",
+    "expected_document": "studio-ink",
+    "expected_section": 1,
+    "fact": "six sealed tins"
+  },
+  {
+    "id": "U02-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "How many days does an ink supplier have to deliver a new order?"
+  },
+  {
+    "id": "S02-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuándo debe el coordinador pedir más tinta?",
+    "expected_document": "studio-ink",
+    "expected_section": 1,
+    "fact": "six sealed tins"
+  },
+  {
+    "id": "U02-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿En cuántos días debe entregar el proveedor un nuevo pedido de tinta?"
+  },
+  {
+    "id": "S03-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How many people can take the bookbinding class at once?",
+    "expected_document": "studio-group",
+    "expected_section": 1,
+    "fact": "twelve participants"
+  },
+  {
+    "id": "U03-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What does a numbered bookbinding practice kit cost?"
+  },
+  {
+    "id": "S03-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuántas personas pueden asistir a la vez a la clase de encuadernación?",
+    "expected_document": "studio-group",
+    "expected_section": 1,
+    "fact": "twelve participants"
+  },
+  {
+    "id": "U03-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Qué precio tiene el kit numerado de práctica de encuadernación?"
+  },
+  {
+    "id": "S04-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "At what time does the courier collect packed posters on Wednesday?",
+    "expected_document": "studio-courier",
+    "expected_section": 1,
+    "fact": "16:30"
+  },
+  {
+    "id": "U04-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What is the courier fee per crate of posters?"
+  },
+  {
+    "id": "S04-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿A qué hora recoge el transportista los carteles embalados el miércoles?",
+    "expected_document": "studio-courier",
+    "expected_section": 1,
+    "fact": "16:30"
+  },
+  {
+    "id": "U04-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuál es la tarifa de transporte por caja de carteles?"
+  },
+  {
+    "id": "S05-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How many drawing tools can an illustrator borrow per project?",
+    "expected_document": "studio-tools",
+    "expected_section": 1,
+    "fact": "three drawing tools"
+  },
+  {
+    "id": "U05-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "Is there an hourly fine for each drawing tool returned late?"
+  },
+  {
+    "id": "S05-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuántas herramientas de dibujo se pueden prestar a un ilustrador por proyecto?",
+    "expected_document": "studio-tools",
+    "expected_section": 1,
+    "fact": "three drawing tools"
+  },
+  {
+    "id": "U05-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Se aplica una multa por hora por cada herramienta de dibujo devuelta con retraso?"
+  },
+  {
+    "id": "S06-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How many untrimmed posters from each edition go into the archive?",
+    "expected_document": "studio-archive",
+    "expected_section": 1,
+    "fact": "two untrimmed copies"
+  },
+  {
+    "id": "U06-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What resolution must the digital catalogue thumbnail have?"
+  },
+  {
+    "id": "S06-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuántos carteles sin recortar de cada edición deben archivarse?",
+    "expected_document": "studio-archive",
+    "expected_section": 1,
+    "fact": "two untrimmed copies"
+  },
+  {
+    "id": "U06-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Qué resolución debe tener la miniatura del catálogo digital?"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "key": "studio-proof",
+    "title": "Print studio proofing",
+    "file": "studio-proof.md",
+    "access": "reader",
+    "category": "Workshop"
+  },
+  {
+    "key": "studio-ink",
+    "title": "Ink inventory",
+    "file": "studio-ink.md",
+    "access": "reader",
+    "category": "Workshop"
+  },
+  {
+    "key": "studio-group",
+    "title": "Group workshops",
+    "file": "studio-group.md",
+    "access": "reader",
+    "category": "Workshop"
+  },
+  {
+    "key": "studio-courier",
+    "title": "Sending finished prints",
+    "file": "studio-courier.md",
+    "access": "reader",
+    "category": "Workshop"
+  },
+  {
+    "key": "studio-tools",
+    "title": "Shared equipment",
+    "file": "studio-tools.md",
+    "access": "reader",
+    "category": "Workshop"
+  },
+  {
+    "key": "studio-archive",
+    "title": "Poster archive",
+    "file": "studio-archive.md",
+    "access": "reader",
+    "category": "Workshop"
+  }
+]
