@@ -31,3 +31,9 @@ La empresa ficticia tiene documentos útiles, excepciones y contenido que un lec
 **Ensayo.** “The first run returned thirteen exact quotations, but only eleven were relevant. I can show which two cases failed, what the support check does, and how the application prevents the model from approving a request.”
 
 La frase es para practicar. Registra lo que implementes y revises personalmente en [el seguimiento de IA](AI-ASSISTANCE.md).
+
+## Diagnóstico bilingüe posterior
+
+Compara las versiones de B08-es en Evaluations. El fragmento correcto era el cuarto. Revisa B14-es y B16-es. En cada una hay una frase literal que no contiene el dato pedido. Comprueba qué afirmación se puede sostener y cuál debe quedar sin respuesta.
+
+La [comparación de siete variantes](adr/003-candidates.md) usa los datos del manual. Explica por qué la variante con 30 de 32 aciertos no fue la elegida. Contrasta las 24 comprobaciones de la imprenta con las 12 preguntas subyacentes. Las respuestas en dos idiomas no son muestras independientes de una empresa real.

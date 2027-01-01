@@ -36,7 +36,7 @@ The second command verifies those files and starts a local-only language-model s
 2. Try the [Spanish question](docs/images/cross-language.png). The original English quote remains unchanged. Ask about the stock price to see an abstention.
 3. Use **Request review** on a source. Switch the demo role to Reviewer. Open Reviews and inspect the referenced revision. Only a deliberate human confirmation records a decision. It never modifies the source.
 4. As reviewer, upload a synthetic UTF-8 text, Markdown or text-based PDF. Upload a new revision. Previously issued citations still resolve to their own revision.
-5. In Evaluations, switch between the archived first run, the refined system and the additional questions. Filter to failures to examine mistakes.
+5. In Evaluations, select **Bilingual review**, filter to failed Spanish questions and open B14-es. The quoted percentage is exact but describes the wrong metric. Then inspect the separate print-studio test.
 
 [Initial view](docs/images/library-home.png) · [Instruction refusal](docs/images/blocked.png) · [Review queue](docs/images/review.png) · [Measured runs](docs/images/evaluation.png) · [Mobile](docs/images/mobile.png)
 
@@ -63,7 +63,9 @@ The optional Cloudflare path for embeddings, AI Gateway and Vectorize is disable
 
 ## Results and limits
 
-On the fixed synthetic development set the initial run passed 22/30. The refined pipeline passed 30/30. A separate set of 12 additional questions passed 12/12. These are small, author-created tests on one handbook. They are not an estimate of real-world accuracy. [Methods, failures and timings](docs/evidence.md)
+The selected pipeline matched **29 of 32 bilingual development cases** on the handbook and **24 of 24 checks** on a second, synthetic print-studio corpus. Each pair asks the same question in English and Spanish. The second corpus was fixed before selection and tested afterward. These counts cover two small authored collections. They do not estimate real-world accuracy. [Methods, failures and timings](docs/evidence.md)
+
+Three exact excerpts on the bilingual handbook were irrelevant to the requested fact. Two concerned the size of a pilot versus its conversion rate. The other concerned a handover time versus note retention. The viewer preserves those failures, prior model attempts and labeled references for independent review.
 
 The system selects and checks an excerpt from one passage. It does not generate unrestricted advice, perform cross-document synthesis or guarantee that a document is true. The two inference calls share a model. Quarantine checks are limited patterns. Roles are intentionally selectable for this demonstration. Do not expose this service publicly.
 

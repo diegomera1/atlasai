@@ -25,7 +25,9 @@ uv run --frozen python scripts/serve.py --local-models
 1. Compara la cita con el documento original, revisa la latencia y los tokens.
 2. Usa la pregunta en español y luego pregunta por un dato ausente. Las citas conservan el idioma del documento.
 3. Pide una revisión, cambia de perfil y confirma la decisión. El modelo no puede aprobarla.
-4. Compara las ejecuciones de Evaluations. El resultado de 30/30 pertenece al conjunto que orientó los ajustes. El de 12/12 corresponde a una comprobación adicional sobre el mismo manual sintético.
+4. En Evaluations selecciona **Bilingual review**, filtra errores en español y abre B14-es. El texto cita el porcentaje del piloto, pero no especifica la tasa de conversión solicitada.
+
+La revisión bilingüe del manual obtuvo **29 de 32**. La evaluación posterior en seis documentos nuevos de una imprenta ficticia obtuvo **24 de 24**. Cada pregunta se formuló en ambos idiomas. Los conjuntos son pequeños y sintéticos. Los tres errores del manual demuestran que una cita literal puede responder a otra pregunta. Se conservan las ejecuciones anteriores y sus limitaciones en el [registro de resultados](docs/evidence.md).
 
 La sesión y el proveedor de identidad son de demostración. R2 se ejecuta localmente. Vectorize, Workers AI y AI Gateway no se activaron en una cuenta real. El costo observado de APIs de pago fue USD 0. No incluye electricidad, equipos ni tiempo de trabajo.
 

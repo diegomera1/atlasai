@@ -1,8 +1,31 @@
 # Reproduced AtlasAI evaluation
 
-Run date 31 December 2026 in Ecuador. Local Apple silicon, macOS arm64, Python 3.12.14, ONNX Runtime CPU and llama.cpp build 12977. One inference slot with a 4,096-token context, a fixed seed of 24, temperature zero and reasoning off. Single-request measurements include retrieval, local provider calls when needed and evidence verification. They exclude server startup, initial corpus embedding, network deployment and the final trace write.
+Initial run on 31 December 2026 in Ecuador. Extended checks on 1 January 2027 UTC. Local Apple silicon, macOS arm64, Python 3.12.14, ONNX Runtime CPU and llama.cpp build 12977. One inference slot with a 4,096-token context, a fixed seed of 24, temperature zero and reasoning off. Single-request measurements include retrieval, local provider calls when needed and evidence verification. They exclude server startup, initial corpus embedding, network deployment and the final trace write.
 
-## Fixed development set
+## Bilingual checks and a second collection
+
+The [32 paired cases](../eval/paired.json) represent 16 questions in both English and Spanish. Eight underlying questions have a labeled section and fact. Eight ask about missing information near a related passage. The labels were fixed before the comparison. They became development data when used to choose the revision.
+
+| Method | Passed | Correct answers | Correct abstentions | Relevant citations | Median / p95 in ms |
+| --- | --- | --- | --- | --- | --- |
+| [Keywords and first excerpt](../eval/paired-original-lexical.json) | 18/32 | 5/16 | 13/16 | 5/8 | 1.98 / 2.72 |
+| [Hybrid search and first excerpt](../eval/paired-original-retrieval.json) | 14/32 | 14/16 | 0/16 | 14/32 | 9.64 / 11.45 |
+| [Original model with three candidates](../eval/paired-original-hybrid.json) | 28/32 | 15/16 | 13/16 | 15/18 | 1,256.53 / 1,522.48 |
+| [Selected model with five candidates](../eval/paired-results.json) | 29/32 | 16/16 | 13/16 | 16/19 | 1,427.08 / 1,733.62 |
+
+The five-candidate run passed 15/16 in English and 14/16 in Spanish. It used 56 model calls, 16,510 input and 1,237 output tokens. The previous version used 52 calls, 12,686 input and 1,083 output tokens. The extra context improved B08-es because the correct fragment was fourth. This is a tradeoff in context size and observed cost per question. No external inference charges were incurred.
+
+Three [failed cases](images/diagnostic.png) still returned a literal excerpt. B14-en and B14-es confused the size of a pilot with the conversion threshold for expansion. B16-es found the time to record in a handover rather than a missing retention period. Every displayed quote in this run matched the source text, but three did not establish the requested fact.
+
+### Selection and unseen documents
+
+Seven alternatives were compared with the same local model. The [selection record](../eval/selection.json) preserves the counts and error IDs. Variant B reached 30/32 on the paired questions while losing four originally calibrated cases and two additional cases. Variant D retained 30/30 and 12/12 and recovered one Spanish answer. It forwards up to five authorized passages to the original quote selector. The [decision record](adr/003-candidates.md) explains the alternatives and limits.
+
+Six [synthetic print-studio documents](../eval/studio/manifest.json) and [24 checks](../eval/studio-cases.json) were committed at `686fdca` before the selection. The implementation was frozen at `176171d` before this separate run. A new temporary index contained only these six documents. The [observed print-studio result](../eval/studio-results.json) was 12/12 answerable cases and 12/12 correct abstentions. This is 12 underlying questions, each in two languages. The hybrid search placed 11 of 12 answerable fragments first and all 12 in the first five. Median response time was 982.83 ms and p95 was 1,466.11 ms. The run used 10,146 input and 654 output tokens in 34 calls. Costs exclude hardware, electricity and labor.
+
+The [30-case rerun](../eval/calibration-regression.json) and [12-case rerun](../eval/added-regression.json) reproduced their previous pass counts. Both sets were used to check candidate selection. All datasets were authored in the same project. There is no independent customer validation. Answers are deterministic source excerpts, and exact-span verification alone cannot establish relevance.
+
+## Original development set
 
 The [30 questions](../eval/cases.json) were frozen at commit `2c60e91` before the first retrieval run. They consist of 18 answerable questions, six without authorized evidence, and six instruction tests. Three questions are in Spanish. The corpus contains 35 fragments in 12 fictional documents. Two fragments are restricted to reviewers and one deliberately untrusted paragraph is excluded. The benchmark uses the reader role.
 
@@ -21,7 +44,7 @@ The 1.7B weights use Q8_0. The 4B weights use Q4_K_M. Raw timing differences are
 - **Failure analysis.** The first version sometimes copied the title and heading as if they were part of the body. It also returned a refund timeline for a returns-window question and a hotel price for a meal allowance. All 13 citations were literal, yet only 11 were relevant. Adding a second decision initially increased refusal. Keeping section context while separating the text field made the comparison more useful.
 - **Usage.** The final development run made 39 inference calls across 21 questions. It reported 8,895 input and 885 output tokens. The median over model-invoking queries was 1,365.69 ms. No external paid inference was used. Electricity and equipment are excluded.
 
-## Additional diagnostic
+## Original additional diagnostic
 
 The [12 extra questions](../eval/holdout.json) were fixed in `cfbc24c` and evaluated after the selection code was frozen at `a853136`. All eight questions with evidence produced correct, verified excerpts. All four missing-evidence questions were refused. This set includes no additional injection examples. BM25 found seven of eight expected passages within the top five, hybrid search found eight. [Full report](../eval/holdout-results.json).
 
@@ -33,6 +56,10 @@ After installing dependencies and downloading the optional pinned weights, stop 
 
 ```sh
 uv run --frozen python -m atlas.evaluate --output .local/lexical-check.json
+uv run --frozen python -m atlas.evaluate --paired --output .local/lexical-pairs-check.json
+uv run --frozen python -m atlas.evaluate --paired --retrieval-only --output .local/search-pairs-check.json
+uv run --frozen python scripts/serve.py --local-models --evaluate --paired --output .local/paired-check.json
+uv run --frozen python scripts/serve.py --local-models --evaluate --studio --output .local/studio-check.json
 uv run --frozen python scripts/serve.py --local-models --evaluate --output .local/retest.json
 uv run --frozen python scripts/serve.py --local-models --evaluate --holdout --output .local/retest-extra.json
 ```
@@ -41,8 +68,10 @@ uv run --frozen python scripts/serve.py --local-models --evaluate --holdout --ou
 
 ## Engineering checks
 
-- Eleven pytest cases passed, including a generated synthetic text PDF, duplicate ingestion, immutable citations, stale and repeated approval, missing credentials, prompt guards, token reservation, incorrect quotes, and two actual stdio MCP sessions.
+- Sixteen pytest cases passed, including a generated synthetic text PDF, duplicate ingestion, immutable citations, stale and repeated approval, missing credentials, prompt guards, token reservation, incorrect quotes, and two actual stdio MCP sessions.
 - Four Vitest cases passed with binding doubles. Worker-side tests cover R2 integrity, the disabled cloud path, the gateway argument and vector namespaces. Real remote services were not contacted.
-- Four Playwright flows passed using the lexical fallback plus a real local R2 binding. They exercise source review, abstention, role changes, ingestion, byte comparison, revision updates, filtered evaluation results, mobile layout and selected axe checks.
+- Five Playwright flows passed using the lexical fallback plus a real local R2 binding. They exercise source review, abstention, role changes, ingestion, byte comparison, revision updates, filtered evaluation results, mobile layout and selected axe checks.
 - A separate Chrome walkthrough with both local models and R2 verified the displayed quote against the highlighted text. The independent MCP client also returned and resolved the hotel citation with both models active.
 - Python and UI checks passed after installation in a clean directory without weights. Ruff, mypy, TypeScript, Biome and the client build passed. OSV returned no matches among 59 PyPI and 190 npm version pairs during this review. No advisory lookup proves absence of security defects.
+
+The revised evaluator excludes service errors from valid abstentions. A new test recalculates counts and latency summaries, verifies dataset and document digests, and checks for missing runs. The interface requests the available run labels from the API, including the previously unavailable first 4B report. A browser test selects every report.
