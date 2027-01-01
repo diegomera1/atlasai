@@ -22,6 +22,22 @@ from .config import ROOT, Problem, Role, Settings
 from .content import MAX_BYTES
 from .engine import Assistant
 
+REPORT_LABELS = {
+    "studio-results": "New print studio · 24",
+    "paired-results": "Bilingual review · 32",
+    "paired-original-hybrid": "Original model · 32",
+    "paired-original-retrieval": "Hybrid search only · 32",
+    "paired-original-lexical": "Keyword search only · 32",
+    "added-regression": "Earlier questions retested · 12",
+    "calibration-regression": "Development retested · 30",
+    "holdout-results": "Original additional set · 12",
+    "reference": "Original calibration · 30",
+    "lexical": "Original keywords · 30",
+    "initial": "First Qwen run · 30",
+    "conservative": "Two-pass 1.7B · 30",
+    "large-first": "First 4B run · 30",
+}
+
 
 class Command(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -263,11 +279,11 @@ def create_app(config: Settings | None = None) -> FastAPI:
     def report(viewer: Viewer) -> dict[str, Any]:
         """Measured reference reports only. Never imply they are the current user's traces."""
         reports = {}
-        for name in ["initial", "conservative", "reference", "holdout-results", "lexical"]:
+        for name in REPORT_LABELS:
             path = ROOT / "eval" / f"{name}.json"
             if path.exists():
                 reports[name] = json.loads(path.read_text())
-        return {"reports": reports}
+        return {"reports": reports, "labels": {name: REPORT_LABELS[name] for name in reports}}
 
     @app.get("/api/health")
     def health() -> dict[str, str]:

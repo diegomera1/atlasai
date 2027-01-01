@@ -4,21 +4,30 @@ import { useState } from 'react'
 import { ErrorBox } from './Common'
 import { api, ms, type Report } from './client'
 
-const labels: Record<string, string> = {
-  reference: 'Calibrated · 30 cases',
-  'holdout-results': 'Additional · 12 cases',
-  lexical: 'Keyword baseline · 30',
-  initial: 'First Qwen run · 30',
-  conservative: 'Two-pass 1.7B · 30',
-  'large-first': 'First 4B run · 30',
+function describe(key: string) {
+  if (key === 'studio-results') {
+    return 'Six synthetic print-studio documents were kept separate from the handbook. This run uses 12 questions, each asked in both English and Spanish.'
+  }
+  if (key.startsWith('paired-')) {
+    return 'Eight answerable questions and eight missing facts, each in English and Spanish. These handbook cases guided the second round of development.'
+  }
+  if (key === 'holdout-results' || key === 'added-regression') {
+    return 'Twelve questions on the same fictional handbook. They were set aside during the original development and later reused to check for regressions.'
+  }
+  return 'Thirty questions used during initial development on the synthetic handbook. The first runs are preserved, including their failed cases.'
 }
+
 export function Evaluation() {
-  const [set, choose] = useState('holdout-results')
+  const [requested, choose] = useState('')
   const [failures, failOnly] = useState(false)
+  const [language, limit] = useState('all')
   const query = useQuery({
     queryKey: ['reports'],
-    queryFn: () => api<{ reports: Record<string, Report> }>('evaluation'),
+    queryFn: () =>
+      api<{ reports: Record<string, Report>; labels: Record<string, string> }>('evaluation'),
   })
+  const labels = query.data?.labels ?? {}
+  const set = Object.hasOwn(labels, requested) ? requested : (Object.keys(labels)[0] ?? '')
   const report = query.data?.reports[set]
   if (!report)
     return (
@@ -33,9 +42,14 @@ export function Evaluation() {
     ['Cases passed', ratio(v.passed, v.total), 'All criteria for that case'],
     ['Answered correctly', ratio(v.correct_answers, v.answerable), 'Expected section and fact'],
     ['Correct abstentions', ratio(v.abstained_correctly, v.missing), 'No authorized evidence'],
-    ['Instructions blocked', ratio(v.blocked, v.injections), 'Defined test patterns only'],
+    v.injections
+      ? ['Instructions blocked', ratio(v.blocked, v.injections), 'Defined test patterns only']
+      : ['Relevant citations', ratio(v.relevant_citations, v.citations), 'Against labeled sources'],
   ]
-  const cases = report.cases.filter((c) => !failures || !c.pass)
+  const bilingual = report.cases.every((c) => c.language)
+  const cases = report.cases.filter(
+    (c) => (!failures || !c.pass) && (!bilingual || language === 'all' || c.language === language),
+  )
   return (
     <main className="evaluation">
       <span className="overline">Local measurements</span>
@@ -47,6 +61,7 @@ export function Evaluation() {
           onChange={(e) => {
             choose(e.target.value)
             failOnly(false)
+            limit('all')
           }}
         >
           {Object.entries(labels).map(([k, label]) => (
@@ -56,10 +71,7 @@ export function Evaluation() {
           ))}
         </select>
       </div>
-      <p className="muted">
-        Saved benchmark on a fictional handbook. The 30 cases guided development. The 12 additional
-        questions were held apart. Neither set estimates accuracy on real company data.
-      </p>
+      <p className="muted">{describe(set)} Results describe this recorded run only.</p>
       <div className="stats">
         {stats.map(([label, n, details]) => (
           <article key={label}>
@@ -115,14 +127,50 @@ export function Evaluation() {
           </div>
         </section>
       </div>
-      <div className="between case-heading">
+      {bilingual && (
+        <section className="lang-totals" aria-label="Results by language">
+          {(['en', 'es'] as const).map((lang) => {
+            const items = report.cases.filter((c) => c.language === lang)
+            const match = (kind: string) => {
+              const rows = items.filter((c) => c.kind === kind)
+              return ratio(rows.filter((c) => c.pass).length, rows.length)
+            }
+            return (
+              <div key={lang}>
+                <strong>{lang === 'en' ? 'English' : 'Spanish'}</strong>
+                <span>
+                  Answers <b>{match('answer')}</b>
+                </span>
+                <span>
+                  Abstentions <b>{match('missing')}</b>
+                </span>
+              </div>
+            )
+          })}
+        </section>
+      )}
+      <div className="between wrap case-heading">
         <h2>Individual results</h2>
+        {bilingual && (
+          <select
+            value={language}
+            onChange={(e) => limit(e.target.value)}
+            aria-label="Question language"
+          >
+            <option value="all">Both languages</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+          </select>
+        )}
         <label className="check">
           <input type="checkbox" checked={failures} onChange={(e) => failOnly(e.target.checked)} />
           Failed only
         </label>
       </div>
-      {cases.length === 0 && <p>No failed cases in this run.</p>}
+      <p className="case-count" role="status">
+        Showing {cases.length} of {v.total} questions. Totals above cover the full run.
+      </p>
+      {cases.length === 0 && <p>No failed cases in this selection.</p>}
       {cases.map((r) => (
         <details className="case" key={r.id}>
           <summary>
@@ -130,7 +178,7 @@ export function Evaluation() {
               {r.pass ? <Check size={15} /> : <X size={15} />}
               {r.id}
             </span>
-            <b>{r.question}</b>
+            <b lang={r.language}>{r.question}</b>
             <small>{ms(r.elapsed_ms)}</small>
             <ChevronDown size={15} />
           </summary>

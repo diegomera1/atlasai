@@ -105,6 +105,7 @@ export type Summary = {
 }
 export type Case = {
   id: string
+  language?: 'en' | 'es'
   kind: string
   question: string
   expected_document?: string

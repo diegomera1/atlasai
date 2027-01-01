@@ -89,6 +89,7 @@ test('run explorer, keyboard access and mobile reflow', async ({ page: p }) => {
   await expect(p.locator('blockquote')).toBeVisible()
   await check(p)
   await tab(p, 'Evaluations')
+  await p.getByLabel('Evaluation run').selectOption('holdout-results')
   await expect(p.locator('.case')).toHaveCount(12)
   await p.getByLabel('Evaluation run').selectOption('initial')
   await p.getByRole('checkbox', { name: 'Failed only' }).check()
@@ -102,4 +103,39 @@ test('run explorer, keyboard access and mobile reflow', async ({ page: p }) => {
   await expect(p.locator('.reader')).toContainText('165')
   expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   await check(p)
+})
+
+test('every listed run is selectable and bilingual failures stay scoped to the chosen language', async ({
+  page: p,
+}) => {
+  await tab(p, 'Evaluations')
+  const selector = p.getByLabel('Evaluation run')
+  await expect(selector).toBeVisible()
+  const result = await p.request.get('/api/evaluation')
+  const { reports, labels } = (await result.json()) as {
+    reports: Record<string, { summary: { total: number } }>
+    labels: Record<string, string>
+  }
+  expect(Object.keys(labels)).toEqual(Object.keys(reports))
+  expect(Object.keys(reports)).toContain('large-first')
+  for (const [key, report] of Object.entries(reports)) {
+    await selector.selectOption(key)
+    await expect(p.locator('.case')).toHaveCount(report.summary.total)
+  }
+  await selector.selectOption('paired-original-hybrid')
+  await expect(p.locator('.case')).toHaveCount(32)
+  await p.getByLabel('Question language').selectOption('es')
+  await expect(p.locator('.case')).toHaveCount(16)
+  await p.getByRole('checkbox', { name: 'Failed only' }).check()
+  await expect(p.locator('.case')).toHaveCount(3)
+  await expect(p.locator('.case').first()).toContainText('B08-es')
+  await expect(p.locator('.case-count')).toContainText('3 of 32')
+  await check(p)
+  await p.setViewportSize({ width: 320, height: 844 })
+  await p.locator('.case summary').first().click()
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await check(p)
+  await selector.selectOption('large-first')
+  await expect(p.locator('.case')).toHaveCount(30)
+  await expect(p.getByLabel('Question language')).toHaveCount(0)
 })
