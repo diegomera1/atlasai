@@ -48,6 +48,24 @@ _MONEY = re.compile(
 )
 _CLOCK_REQUEST = re.compile(r"\b(?:at what time|what time (?:is|do|does|will)|a que hora)\b")
 _CLOCK = re.compile(r"\b(?:\d{1,2}:\d{2}|\d{1,2}\s*(?:am|pm)|midnight|noon|mediodia|medianoche)\b")
+# A shared paragraph can list several sites or days of operation. A clock
+# value is useful only if the same statement covers explicit qualifiers.
+_CLOCK_SCOPE = tuple(
+    re.compile(r"\b(?:" + choice + r")\b")
+    for choice in (
+        "north(?:ern)?|norte|septentrional",
+        "south(?:ern)?|sur|meridional",
+        "east(?:ern)?|oriental|al este|del este|lado este",
+        "west(?:ern)?|occidental|oeste",
+        "monday[s]?|lunes",
+        "tuesday[s]?|martes",
+        "wednesday[s]?|miercoles",
+        "thursday[s]?|jueves",
+        "friday[s]?|viernes",
+        "saturday[s]?|sabados?",
+        "sunday[s]?|domingos?",
+    )
+)
 _RATIO_REQUEST = re.compile(
     r"\b(?:what (?:fraction|proportion|percentage|percent)|que (?:porcentaje|proporcion|fraccion))\b"
 )
@@ -154,8 +172,13 @@ def mismatch(question: str, quote: str) -> str | None:
         return "duration"
     if _MONEY_REQUEST.search(request) and not _MONEY.search(evidence):
         return "amount"
-    if _CLOCK_REQUEST.search(request) and not _CLOCK.search(evidence):
-        return "clock"
+    if _CLOCK_REQUEST.search(request):
+        times = [statement for statement in clauses if _CLOCK.search(statement)]
+        if not times:
+            return "clock"
+        scope = [cue for cue in _CLOCK_SCOPE if cue.search(request)]
+        if scope and not any(all(cue.search(statement) for cue in scope) for statement in times):
+            return "clock_scope"
     if _RATIO_REQUEST.search(request) and not _RATIO.search(evidence):
         return "ratio"
     for match in _RATE_PATTERN.finditer(request):

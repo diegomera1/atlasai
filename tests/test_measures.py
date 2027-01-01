@@ -34,6 +34,25 @@ from atlas.measures import mismatch
         ("¿Cuánto cuesta el servicio?", "The service is free of charge.", None),
         ("What time is equipment collection?", "Only the customer can collect the equipment.", "clock"),
         ("What time is the next inspection?", "The next inspection is at 18:00.", None),
+        (
+            "At what time is the north gate unlocked?",
+            "Open the east gate at 10:00. North gate on request.",
+            "clock_scope",
+        ),
+        ("¿A qué hora abre la oficina del oeste?", "The western office opens at noon.", None),
+        ("¿A qué hora sale el tren este jueves?", "The train leaves at 14:45 on Thursdays.", None),
+        ("What time does the ferry depart on Sunday?", "It leaves on Saturday at 9 am.", "clock_scope"),
+        (
+            "¿A qué hora llega la ruta norte el lunes?",
+            "Northbound on Monday. A west bus arrives at 8 am.",
+            "clock_scope",
+        ),
+        (
+            "What time does the southern depot open on Friday?",
+            "El depósito sur abre los viernes a las 9 am.",
+            None,
+        ),
+        ("¿A qué hora empieza la reunión?", "Comienza a mediodía.", None),
         ("What colour do we use?", "Use blue ink for signatures.", None),
         ("What is the nightly room rate?", "A room costs USD 85 a night.", None),
         (
