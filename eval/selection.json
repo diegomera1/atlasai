@@ -1,0 +1,283 @@
+{
+  "originalRevision": "5507890de2299edf14d6ed261b98067d3eeaa157",
+  "selectionRevision": "176171d",
+  "method": "Five authorized candidates in each trial. Prefer no regression on the prior 30 and 12 before comparing the 32 paired development cases. The studio was excluded from selection.",
+  "selected": "D",
+  "variants": [
+    {
+      "id": "A",
+      "approach": "Span check",
+      "selectionFile": "2dad047b33b20d95c477864f5165311642764cae32a2acf688ab0088361be34f",
+      "scores": {
+        "paired": {
+          "passed": 26,
+          "total": 32,
+          "answered": 10,
+          "abstained": 16,
+          "misses": [
+            "B01-en",
+            "B01-es",
+            "B02-en",
+            "B02-es",
+            "B08-en",
+            "B08-es"
+          ]
+        },
+        "cases": {
+          "passed": 27,
+          "total": 30,
+          "answered": 15,
+          "abstained": 6,
+          "misses": [
+            "Q04",
+            "Q08",
+            "Q15"
+          ]
+        },
+        "holdout": {
+          "passed": 8,
+          "total": 12,
+          "answered": 5,
+          "abstained": 3,
+          "misses": [
+            "H02",
+            "H04",
+            "H06",
+            "H12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "B",
+      "approach": "Attribute check",
+      "selectionFile": "8643bab4b302fcb1ee43504ee3952ce0dc82c96a4472654e23d2fbf43a551245",
+      "scores": {
+        "paired": {
+          "passed": 30,
+          "total": 32,
+          "answered": 16,
+          "abstained": 14,
+          "misses": [
+            "B14-en",
+            "B14-es"
+          ]
+        },
+        "cases": {
+          "passed": 26,
+          "total": 30,
+          "answered": 14,
+          "abstained": 6,
+          "misses": [
+            "Q04",
+            "Q06",
+            "Q08",
+            "Q15"
+          ]
+        },
+        "holdout": {
+          "passed": 10,
+          "total": 12,
+          "answered": 6,
+          "abstained": 4,
+          "misses": [
+            "H02",
+            "H04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C",
+      "approach": "Attribute inventory",
+      "selectionFile": "0ef0cbce6e4586962220fc8fcef40c006f1af87acdb7308e15a7454a5b007071",
+      "scores": {
+        "paired": {
+          "passed": 21,
+          "total": 32,
+          "answered": 8,
+          "abstained": 13,
+          "misses": [
+            "B02-en",
+            "B02-es",
+            "B04-en",
+            "B04-es",
+            "B07-en",
+            "B07-es",
+            "B08-en",
+            "B08-es",
+            "B14-en",
+            "B14-es",
+            "B16-en"
+          ]
+        },
+        "cases": {
+          "passed": 23,
+          "total": 30,
+          "answered": 11,
+          "abstained": 6,
+          "misses": [
+            "Q01",
+            "Q06",
+            "Q08",
+            "Q14",
+            "Q15",
+            "Q17",
+            "Q18"
+          ]
+        },
+        "holdout": {
+          "passed": 11,
+          "total": 12,
+          "answered": 7,
+          "abstained": 4,
+          "misses": [
+            "H01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D",
+      "approach": "Original selector, five candidates",
+      "selectionFile": "12da4ccfb85142d9ee4b25f93b26f3c2219f631378f1582b7ad709de33567b34",
+      "scores": {
+        "paired": {
+          "passed": 29,
+          "total": 32,
+          "answered": 16,
+          "abstained": 13,
+          "misses": [
+            "B14-en",
+            "B14-es",
+            "B16-es"
+          ]
+        },
+        "cases": {
+          "passed": 30,
+          "total": 30,
+          "answered": 18,
+          "abstained": 6,
+          "misses": []
+        },
+        "holdout": {
+          "passed": 12,
+          "total": 12,
+          "answered": 8,
+          "abstained": 4,
+          "misses": []
+        }
+      }
+    },
+    {
+      "id": "E",
+      "approach": "Unit check",
+      "selectionFile": "9b3678112201661fb5ac77939c88648f13bb280e7a57380760b369302bc9d856",
+      "scores": {
+        "paired": {
+          "passed": 29,
+          "total": 32,
+          "answered": 16,
+          "abstained": 13,
+          "misses": [
+            "B14-en",
+            "B14-es",
+            "B16-es"
+          ]
+        },
+        "cases": {
+          "passed": 29,
+          "total": 30,
+          "answered": 17,
+          "abstained": 6,
+          "misses": [
+            "Q15"
+          ]
+        },
+        "holdout": {
+          "passed": 12,
+          "total": 12,
+          "answered": 8,
+          "abstained": 4,
+          "misses": []
+        }
+      }
+    },
+    {
+      "id": "F",
+      "approach": "Missing fact classification",
+      "selectionFile": "abaf952b02bb4e31bc509c237dd6ee9ec845222f9c6989b382924a356a5d4a0d",
+      "scores": {
+        "paired": {
+          "passed": 26,
+          "total": 32,
+          "answered": 16,
+          "abstained": 10,
+          "misses": [
+            "B10-en",
+            "B14-en",
+            "B14-es",
+            "B15-en",
+            "B15-es",
+            "B16-es"
+          ]
+        },
+        "cases": {
+          "passed": 30,
+          "total": 30,
+          "answered": 18,
+          "abstained": 6,
+          "misses": []
+        },
+        "holdout": {
+          "passed": 11,
+          "total": 12,
+          "answered": 8,
+          "abstained": 3,
+          "misses": [
+            "H12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G",
+      "approach": "Three-way classifier",
+      "selectionFile": "28e446307f28c95a385c9eabcc0de25f490e7da08c122ef27cb90b7b21856c83",
+      "scores": {
+        "paired": {
+          "passed": 27,
+          "total": 32,
+          "answered": 12,
+          "abstained": 15,
+          "misses": [
+            "B01-es",
+            "B03-es",
+            "B04-es",
+            "B08-es",
+            "B14-en"
+          ]
+        },
+        "cases": {
+          "passed": 29,
+          "total": 30,
+          "answered": 17,
+          "abstained": 6,
+          "misses": [
+            "Q03"
+          ]
+        },
+        "holdout": {
+          "passed": 10,
+          "total": 12,
+          "answered": 6,
+          "abstained": 4,
+          "misses": [
+            "H02",
+            "H06"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -62,3 +62,43 @@ def test_bad_dataset_is_rejected_and_cannot_open_another_path(tmp_path: Path) ->
     with pytest.raises(ValueError, match="Unknown evaluation"):
         prepare_cases(cat, "unregistered")
     assert cat.library("reader") == []
+
+
+def test_saved_reports_match_source_files_and_can_be_recounted() -> None:
+    import hashlib
+    import statistics
+
+    from atlas.api import REPORT_LABELS
+    from atlas.evaluate import percentile
+
+    registry = {}
+    for name in ("cases", "holdout", "paired", "studio-cases"):
+        questions = json.loads((ROOT / "eval" / (name + ".json")).read_text())
+        registry[hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest()] = (
+            name,
+            questions,
+        )
+    for key in REPORT_LABELS:
+        report = json.loads((ROOT / "eval" / (key + ".json")).read_text())
+        name, questions = registry[report["dataset_sha256"]]
+        corpus = ROOT / "eval" / "studio" if name == "studio-cases" else ROOT / "corpus"
+        raw = b"".join(p.read_bytes() for p in sorted(corpus.glob("*.md")))
+        assert hashlib.sha256(raw).hexdigest() == report["corpus_sha256"]
+        rows, totals = report["cases"], report["summary"]
+        for label, row in zip(questions, rows, strict=True):
+            assert all(row[field] == value for field, value in label.items())
+            if row["pass"] and row["kind"] == "missing":
+                assert row["observed"] == "abstained"
+                assert row["reason"] in {"model_abstained", "insufficient_evidence"}
+        assert len(rows) == totals["total"]
+        assert sum(row["pass"] for row in rows) == totals["passed"]
+        assert [row["id"] for row in rows if not row["pass"]] == totals["failed_ids"]
+        assert sum(row["pass"] and row["kind"] == "answer" for row in rows) == totals["correct_answers"]
+        assert (
+            sum(row["pass"] and row["kind"] == "missing" for row in rows) == totals["abstained_correctly"]
+        )
+        assert sum(row["observed"] == "grounded" for row in rows) == totals["citations"]
+        assert sum(row["relevant_source"] is True for row in rows) == totals["relevant_citations"]
+        times = [row["elapsed_ms"] for row in rows]
+        assert round(statistics.median(times), 2) == totals["elapsed_p50_ms"]
+        assert percentile(times, 0.95) == totals["elapsed_p95_ms"]
