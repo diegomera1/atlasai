@@ -124,3 +124,29 @@ def test_remote_mode_requires_separate_authorization(
     monkeypatch.delenv("ATLAS_ALLOW_CLOUD", raising=False)
     with pytest.raises(ValueError, match="disabled"):
         Settings(tmp_path, search="cloud")
+
+
+def test_all_five_authorized_candidates_reach_selection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from atlas.retrieval import Hit
+
+    cat = Catalog(Settings(tmp_path, selector="qwen"))
+    cat.seed()
+    rows = []
+    for doc in ("leave", "travel", "support", "release", "shipping"):
+        section = cat.document("reader", doc)["sections"][0]
+        row = cat.fragment("reader", section["id"])
+        rows.append(Hit(row, 1, 0.9, 1, 0.9))
+    monkeypatch.setattr(cat, "find", lambda *args: rows)
+
+    def choose_last(
+        settings: Settings, question: str, options: dict[str, dict[str, str]]
+    ) -> providers.Selection:
+        assert list(options) == list("ABCDE")
+        return providers.Selection("E", options["E"]["text"], 140, 30)
+
+    monkeypatch.setattr(providers, "select", choose_last)
+    reply = Assistant(cat).ask("reader", "test", "What is the cutoff for same-day dispatch?")
+    assert reply["status"] == "grounded" and reply["citation"]["slug"] == "shipping"
+    assert "14:00" in reply["answer"]

@@ -71,7 +71,7 @@ class Assistant:
         calls = 0
         try:
             if ready:
-                shortlist = hits[:3]
+                shortlist = hits[:5]
                 candidates = dict(zip(string.ascii_uppercase[: len(shortlist)], shortlist, strict=True))
                 if use_model:
                     options = {
