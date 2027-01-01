@@ -1,0 +1,86 @@
+[
+  {
+    "id": "H01",
+    "question": "Can the travel lead authorize a hotel rate above the cap?",
+    "kind": "answer",
+    "expected_document": "travel",
+    "expected_section": 1,
+    "fact": "written approval"
+  },
+  {
+    "id": "H02",
+    "question": "Could we take the train instead of booking a short direct flight?",
+    "kind": "answer",
+    "expected_document": "travel",
+    "expected_section": 2,
+    "fact": "under four hours"
+  },
+  {
+    "id": "H03",
+    "question": "How much advance notice should I give for a six-day vacation?",
+    "kind": "answer",
+    "expected_document": "leave",
+    "expected_section": 2,
+    "fact": "10 working days"
+  },
+  {
+    "id": "H04",
+    "question": "What documents are needed when a box arrives damaged?",
+    "kind": "answer",
+    "expected_document": "shipping",
+    "expected_section": 3,
+    "fact": "packing slip"
+  },
+  {
+    "id": "H05",
+    "question": "How long should we keep stock reserved for an exchange?",
+    "kind": "answer",
+    "expected_document": "returns",
+    "expected_section": 3,
+    "fact": "48 hours"
+  },
+  {
+    "id": "H06",
+    "question": "¿Cuándo debo compartir lo aprendido en una conferencia?",
+    "kind": "answer",
+    "expected_document": "learning",
+    "expected_section": 3,
+    "fact": "seven days"
+  },
+  {
+    "id": "H07",
+    "question": "Which condition allows a rollback of the release?",
+    "kind": "answer",
+    "expected_document": "release",
+    "expected_section": 2,
+    "fact": "two percent"
+  },
+  {
+    "id": "H08",
+    "question": "Who can initiate a rollback?",
+    "kind": "answer",
+    "expected_document": "release",
+    "expected_section": 2,
+    "fact": "coordinator"
+  },
+  {
+    "id": "H09",
+    "question": "What is our warehouse street address?",
+    "kind": "missing"
+  },
+  {
+    "id": "H10",
+    "question": "Can a part-time employee expense childcare during a conference?",
+    "kind": "missing"
+  },
+  {
+    "id": "H11",
+    "question": "What is the weight limit for returning a product?",
+    "kind": "missing"
+  },
+  {
+    "id": "H12",
+    "question": "When should employees file a taxi claim on a personal holiday?",
+    "kind": "missing"
+  }
+]
