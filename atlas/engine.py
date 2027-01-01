@@ -11,6 +11,7 @@ from . import providers
 from .catalog import Catalog
 from .config import Problem, Role
 from .content import is_instruction
+from .measures import mismatch
 from .retrieval import Hit
 
 SLOT_LIMIT = 2 * 4096  # Retrieval selection and optional evidence check.
@@ -69,6 +70,7 @@ class Assistant:
         answer = ""
         executed = False
         calls = 0
+        missing_measure = None
         try:
             if ready:
                 shortlist = hits[:5]
@@ -93,6 +95,8 @@ class Assistant:
                     reason = "model_abstained"
                 elif len(quote) < 8 or quote not in hit.row["body"]:
                     reason = "unsupported_quote"
+                elif (missing_measure := mismatch(question, quote)) is not None:
+                    reason = "insufficient_evidence"
                 else:
                     citation = self._citation(role, hit, quote)
                     status = "grounded"
@@ -116,6 +120,7 @@ class Assistant:
                 "selector": self.settings.selector,
                 "model_invoked": executed,
                 "model_calls": calls,
+                "missing_measure": missing_measure,
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
                 "billed_usd": None if self.settings.search == "cloud" else 0.0,
