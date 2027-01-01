@@ -1,0 +1,44 @@
+[
+  {
+    "key": "bike-service-desk",
+    "title": "Service desk statistics",
+    "category": "Cooperative",
+    "access": "reader",
+    "file": "bike-service-desk.md"
+  },
+  {
+    "key": "bike-archive-window",
+    "title": "Receipt archive",
+    "category": "Cooperative",
+    "access": "reader",
+    "file": "bike-archive-window.md"
+  },
+  {
+    "key": "bike-locker-collection",
+    "title": "Locker pickup",
+    "category": "Cooperative",
+    "access": "reader",
+    "file": "bike-locker-collection.md"
+  },
+  {
+    "key": "bike-inspection",
+    "title": "Workshop inspection",
+    "category": "Cooperative",
+    "access": "reader",
+    "file": "bike-inspection.md"
+  },
+  {
+    "key": "bike-cycling-league",
+    "title": "Membership statistics",
+    "category": "Cooperative",
+    "access": "reader",
+    "file": "bike-cycling-league.md"
+  },
+  {
+    "key": "bike-demo-fleet",
+    "title": "Demonstration bicycles",
+    "category": "Cooperative",
+    "access": "reader",
+    "file": "bike-demo-fleet.md"
+  }
+]

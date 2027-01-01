@@ -1,0 +1,182 @@
+[
+  {
+    "id": "C01-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "What resolution rate is required for workshop requests?",
+    "expected_document": "bike-service-desk",
+    "expected_section": 1,
+    "fact": "92 percent"
+  },
+  {
+    "id": "N01-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What response rate is required for workshop requests?"
+  },
+  {
+    "id": "C01-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Qué tasa de resolución se exige para las solicitudes del taller?",
+    "expected_document": "bike-service-desk",
+    "expected_section": 1,
+    "fact": "92 percent"
+  },
+  {
+    "id": "N01-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Qué tasa de respuesta se exige para las solicitudes del taller?"
+  },
+  {
+    "id": "C02-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How long should we retain a repair receipt after collection?",
+    "expected_document": "bike-archive-window",
+    "expected_section": 1,
+    "fact": "18 months"
+  },
+  {
+    "id": "N02-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "How long does it take for the coordinator to review a receipt?"
+  },
+  {
+    "id": "C02-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Por cuánto tiempo se debe conservar un recibo de reparación tras la recogida?",
+    "expected_document": "bike-archive-window",
+    "expected_section": 1,
+    "fact": "18 months"
+  },
+  {
+    "id": "N02-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuánto tarda el coordinador en revisar un recibo?"
+  },
+  {
+    "id": "C03-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "At what time do the pickup lockers open on Friday?",
+    "expected_document": "bike-locker-collection",
+    "expected_section": 1,
+    "fact": "09:30"
+  },
+  {
+    "id": "N03-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "For how long can an order remain in the pickup locker?"
+  },
+  {
+    "id": "C03-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿A qué hora abren los casilleros de recogida el viernes?",
+    "expected_document": "bike-locker-collection",
+    "expected_section": 1,
+    "fact": "09:30"
+  },
+  {
+    "id": "N03-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Durante cuánto tiempo puede permanecer un pedido en el casillero de recogida?"
+  },
+  {
+    "id": "C04-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "What percentage of repaired bicycles undergo a quality check?",
+    "expected_document": "bike-inspection",
+    "expected_section": 1,
+    "fact": "12 percent"
+  },
+  {
+    "id": "N04-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "Which rejection rate is allowed in the outgoing batch?"
+  },
+  {
+    "id": "C04-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Qué porcentaje de bicicletas reparadas pasa por el control de calidad?",
+    "expected_document": "bike-inspection",
+    "expected_section": 1,
+    "fact": "12 percent"
+  },
+  {
+    "id": "N04-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Qué tasa de rechazo se permite en el lote de salida?"
+  },
+  {
+    "id": "C05-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "What is the minimum annual membership renewal rate?",
+    "expected_document": "bike-cycling-league",
+    "expected_section": 1,
+    "fact": "65 percent"
+  },
+  {
+    "id": "N05-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "What is the cancellation rate for annual memberships?"
+  },
+  {
+    "id": "C05-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuál es la tasa mínima de renovación de las membresías anuales?",
+    "expected_document": "bike-cycling-league",
+    "expected_section": 1,
+    "fact": "65 percent"
+  },
+  {
+    "id": "N05-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuál es la tasa de cancelación de las membresías anuales?"
+  },
+  {
+    "id": "C06-en",
+    "language": "en",
+    "kind": "answer",
+    "question": "How many demonstration bicycles may a guide borrow for a tour?",
+    "expected_document": "bike-demo-fleet",
+    "expected_section": 1,
+    "fact": "four demonstration bicycles"
+  },
+  {
+    "id": "N06-en",
+    "language": "en",
+    "kind": "missing",
+    "question": "How much does a guide pay to borrow a bicycle?"
+  },
+  {
+    "id": "C06-es",
+    "language": "es",
+    "kind": "answer",
+    "question": "¿Cuántas bicicletas de demostración puede pedir un guía para una excursión?",
+    "expected_document": "bike-demo-fleet",
+    "expected_section": 1,
+    "fact": "four demonstration bicycles"
+  },
+  {
+    "id": "N06-es",
+    "language": "es",
+    "kind": "missing",
+    "question": "¿Cuánto debe pagar un guía por el préstamo de una bicicleta?"
+  }
+]
