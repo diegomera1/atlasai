@@ -63,4 +63,8 @@ def test_verifier_sees_only_the_sentence_with_the_value(
     )
     assert selection.choice == "NONE" and selection.model_calls == 2
     assert selection.input_tokens == 77 and selection.output_tokens == 30
-    assert requests[1]["section"] == {"text": "Economy seats cost EUR 10."}
+    assert requests[1]["section"] == {
+        "title": "Premium seat booking",
+        "section": "Booking",
+        "text": "Economy seats cost EUR 10.",
+    }
